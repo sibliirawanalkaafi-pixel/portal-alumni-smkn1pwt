@@ -10,6 +10,6 @@
     };
 @endphp
 
-<div role="alert" {{ $attributes->merge(['class' => "rounded-2xl border px-4 py-3 text-sm {$variantClasses}"]) }}>
+<div role="alert" {{ $attributes->merge(['class' => "rounded-none border px-4 py-3 text-sm {$variantClasses}"]) }}>
     {{ $slot }}
 </div>

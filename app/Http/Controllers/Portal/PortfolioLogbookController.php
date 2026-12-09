@@ -68,6 +68,7 @@ class PortfolioLogbookController extends Controller
             'skills' => ['nullable', 'array'],
             'skills.*' => ['integer', 'exists:skills,id'],
             'cover_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
+            'keywords' => ['nullable', 'string', 'max:255'],
             'submit_now' => ['nullable', 'boolean'],
         ]);
 
@@ -99,6 +100,7 @@ class PortfolioLogbookController extends Controller
             'demo_url' => $validated['demo_url'] ?? null,
             'repo_url' => $validated['repo_url'] ?? null,
             'cover_image_path' => $coverPath,
+            'keywords' => $validated['keywords'] ?? null,
             'gallery_paths' => $galleryPaths,
             'approval_status' => $approvalStatus,
             'is_locked' => false,
@@ -152,6 +154,7 @@ class PortfolioLogbookController extends Controller
             'skills' => ['nullable', 'array'],
             'skills.*' => ['integer', 'exists:skills,id'],
             'cover_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
+            'keywords' => ['nullable', 'string', 'max:255'],
             'submit_now' => ['nullable', 'boolean'],
         ]);
 
@@ -182,6 +185,7 @@ class PortfolioLogbookController extends Controller
             'demo_url' => $validated['demo_url'] ?? null,
             'repo_url' => $validated['repo_url'] ?? null,
             'cover_image_path' => $coverPath,
+            'keywords' => $validated['keywords'] ?? null,
             'gallery_paths' => $galleryPaths,
             'approval_status' => $nextStatus,
         ]);

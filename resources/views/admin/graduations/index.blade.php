@@ -24,7 +24,7 @@
     </div>
 
     @if (session('issued_pins'))
-        <x-ui.alert variant="info" class="p-5 space-y-2 bg-card">
+        <x-ui.alert variant="info" class="p-5 space-y-2 bg-white">
             <h2 class="font-bold text-foreground text-sm">PIN Akses Baru Dibuat (Catat / Bagikan ke Siswa)</h2>
             <ul class="text-xs text-muted-foreground space-y-1">
                 @foreach (session('issued_pins') as $item)
@@ -35,7 +35,7 @@
     @endif
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <form method="POST" action="{{ route('admin.graduations.store') }}" class="bg-card rounded-2xl border border-border p-6 space-y-4">
+        <form method="POST" action="{{ route('admin.graduations.store') }}" class="bg-white rounded-none border border-slate-300 p-6 space-y-4">
             @csrf
             <h2 class="font-bold text-base text-foreground">Input / Perbarui Data Kelulusan</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
@@ -84,7 +84,7 @@
         </form>
 
         <div class="space-y-6">
-            <form method="POST" action="{{ route('admin.graduations.lock-batch') }}" class="bg-card rounded-2xl border border-border p-6 space-y-4">
+            <form method="POST" action="{{ route('admin.graduations.lock-batch') }}" class="bg-white rounded-none border border-slate-300 p-6 space-y-4">
                 @csrf
                 <h2 class="font-bold text-base text-foreground">Kunci Permanen Batch Kelulusan</h2>
                 <p class="text-xs text-muted-foreground">Mengubah siswa berstatus <strong class="text-foreground">Lulus</strong> menjadi <strong class="text-foreground">ALUMNI</strong>, menghasilkan SHA-256 snapshot, dan mengunci karya/sertifikat terverifikasi.</p>
@@ -96,14 +96,14 @@
                 </div>
             </form>
 
-            <form method="POST" action="{{ route('admin.graduations.import-csv') }}" enctype="multipart/form-data" class="bg-card rounded-2xl border border-border p-6 space-y-3">
+            <form method="POST" action="{{ route('admin.graduations.import-csv') }}" enctype="multipart/form-data" class="bg-white rounded-none border border-slate-300 p-6 space-y-3">
                 @csrf
                 <h2 class="font-bold text-foreground text-sm">Impor CSV Kelulusan (nisn,tahun,no_skl,status,predikat,published_at)</h2>
                 <input type="file" name="csv_file" accept=".csv,.txt" required class="w-full text-xs text-muted-foreground">
                 <x-ui.button type="submit" variant="outline" size="md">Impor CSV</x-ui.button>
             </form>
 
-            <form method="POST" action="{{ route('admin.graduations.assets') }}" enctype="multipart/form-data" class="bg-card rounded-2xl border border-border p-6 space-y-3">
+            <form method="POST" action="{{ route('admin.graduations.assets') }}" enctype="multipart/form-data" class="bg-white rounded-none border border-slate-300 p-6 space-y-3">
                 @csrf
                 <h2 class="font-bold text-foreground text-sm">Aset TTD &amp; Stempel Kepala Sekolah (Storage Privat)</h2>
                 <div class="grid grid-cols-2 gap-3 text-xs text-muted-foreground">

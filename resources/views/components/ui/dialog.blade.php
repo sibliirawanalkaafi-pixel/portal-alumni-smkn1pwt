@@ -24,7 +24,7 @@
                 aria-modal="true"
                 aria-labelledby="{{ $id }}-title"
                 @click.stop
-                class="w-full {{ $maxWidth }} rounded-2xl bg-card text-card-foreground border border-border p-6 shadow-xl space-y-4 focus:outline-none">
+                class="w-full {{ $maxWidth }} rounded-none bg-white text-[#0f172a] border border-slate-300 p-6 shadow-sm space-y-4 focus:outline-none">
                 <div class="flex items-start justify-between gap-3">
                     <div>
                         <h2 id="{{ $id }}-title" class="text-base font-bold text-foreground">{{ $title }}</h2>
@@ -33,7 +33,7 @@
                         @endif
                     </div>
                     <button type="button" @click="open = false" aria-label="Tutup dialog"
-                        class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-muted-foreground hover:text-foreground transition cursor-pointer shrink-0">
+                        class="inline-flex h-8 w-8 items-center justify-center rounded-none border border-slate-300 bg-[#fafbfc] text-[#64748b] hover:text-[#0f172a] transition cursor-pointer shrink-0">
                         <i data-lucide="x" class="h-4 w-4"></i>
                     </button>
                 </div>

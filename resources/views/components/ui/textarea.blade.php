@@ -3,4 +3,4 @@
 ])
 
 <textarea rows="{{ $rows }}"
-    {{ $attributes->merge(['class' => 'w-full rounded-xl border border-input bg-secondary px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30 transition']) }}>{{ $slot }}</textarea>
+    {{ $attributes->merge(['class' => 'w-full rounded-none border border-slate-300 bg-[#fafbfc] px-3.5 py-2.5 text-sm text-[#0f172a] placeholder:text-[#64748b] focus:border-[#0084f4] focus:bg-white focus-visible:outline-none transition']) }}>{{ $slot }}</textarea>

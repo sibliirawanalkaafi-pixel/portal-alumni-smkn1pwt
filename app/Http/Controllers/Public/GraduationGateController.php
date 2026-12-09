@@ -121,6 +121,10 @@ class GraduationGateController extends Controller
             'stampBase64' => $stampBase64,
         ])->setPaper('a4', 'portrait');
 
+        if ($request->boolean('download')) {
+            return $pdf->download("SKL-{$record->verification_code}.pdf");
+        }
+
         return $pdf->stream("SKL-{$record->verification_code}.pdf");
     }
 }

@@ -1,6 +1,6 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Kelola Pengguna — Admin TU')
+@section('title', 'Kelola Pengguna Ã¢â‚¬â€ Admin TU')
 
 @section('meta')
     <meta name="robots" content="noindex, nofollow">
@@ -19,17 +19,17 @@
 
     {{-- Form Tambah Akun Siswa / Guru --}}
     <x-ui.card x-data="{ tab: '{{ old('role', 'student') }}' }" variant="default" padding="md" class="space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-300 pb-4">
             <h2 class="text-base font-bold text-foreground">Buat Akun Baru</h2>
-            <div class="inline-flex rounded-full bg-secondary border border-border p-1 text-xs font-semibold">
+            <div class="inline-flex rounded-none bg-[#fafbfc] border border-slate-300 p-1 text-xs font-semibold">
                 <button type="button" @click="tab = 'student'"
                     :class="tab === 'student' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'"
-                    class="px-3.5 py-1.5 rounded-full transition cursor-pointer">
+                    class="px-3.5 py-1.5 rounded-none transition cursor-pointer">
                     Siswa / Alumni
                 </button>
                 <button type="button" @click="tab = 'teacher'"
                     :class="tab === 'teacher' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'"
-                    class="px-3.5 py-1.5 rounded-full transition cursor-pointer">
+                    class="px-3.5 py-1.5 rounded-none transition cursor-pointer">
                     Guru Produktif
                 </button>
             </div>
@@ -107,8 +107,8 @@
                 <p class="font-semibold text-foreground mb-2">Jurusan Binaan (Wajib pilih minimal 1)</p>
                 <div class="flex flex-wrap gap-3">
                     @foreach ($majors as $major)
-                        <label class="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-foreground">
-                            <input type="checkbox" name="major_ids[]" value="{{ $major->id }}" class="rounded border-border text-primary">
+                        <label class="inline-flex items-center gap-2 rounded-none bg-[#fafbfc] px-3 py-1.5 text-foreground">
+                            <input type="checkbox" name="major_ids[]" value="{{ $major->id }}" class="rounded border-slate-300 text-primary">
                             <span>{{ $major->code }} &mdash; {{ $major->name }}</span>
                         </label>
                     @endforeach
@@ -123,16 +123,16 @@
     </x-ui.card>
 
     {{-- Filter & Tabel Pengguna --}}
-    <form method="GET" action="{{ route('admin.users.index') }}" class="rounded-2xl bg-secondary border border-border p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+    <form method="GET" action="{{ route('admin.users.index') }}" class="rounded-none bg-[#fafbfc] border border-slate-300 p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
         <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama, email, atau NISN..."
             aria-label="Cari pengguna"
-            class="sm:col-span-2 rounded-full bg-card border border-border px-4 py-2 text-foreground placeholder:text-muted-foreground focus:border-primary">
-        <select name="role" aria-label="Filter role" class="rounded-full bg-card border border-border px-4 py-2 text-foreground focus:border-primary">
+            class="sm:col-span-2 rounded-none bg-white border border-slate-300 px-4 py-2 text-foreground placeholder:text-muted-foreground focus:border-primary">
+        <x-ui.select name="role" aria-label="Filter role">
             <option value="">Semua Role</option>
             @foreach ($roles as $role)
                 <option value="{{ $role->value }}" @selected(request('role') === $role->value)>{{ ucfirst($role->value) }}</option>
             @endforeach
-        </select>
+        </x-ui.select>
         <x-ui.button type="submit" variant="primary" size="md" data-motion-press>
             <i data-lucide="search" class="h-3.5 w-3.5"></i>
             <span>Filter Pengguna</span>
@@ -157,7 +157,7 @@
                     <x-ui.badge variant="secondary">{{ $item->role->value }}</x-ui.badge>
                 </td>
                 <td class="px-5 py-3 text-muted-foreground">
-                    @if ($item->nisn) <span class="font-mono">NISN: {{ $item->nisn }}</span><br> @endif
+                    @if ($item->nisn) <span class="">NISN: {{ $item->nisn }}</span><br> @endif
                     @if ($item->email) <span>{{ $item->email }}</span> @endif
                 </td>
                 <td class="px-5 py-3 text-muted-foreground">

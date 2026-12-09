@@ -105,6 +105,7 @@ class SitemapController extends Controller
                 'portfolioItems' => fn ($q) => $q
                     ->where('approval_status', ApprovalStatus::Approved)
                     ->where('is_hidden_by_owner', false)
+                    ->whereNull('taken_down_at')
                     ->whereHas('studentProfile', fn ($pq) => $pq->where('visibility', ProfileVisibility::Public)),
             ])->get();
 
@@ -132,6 +133,7 @@ class SitemapController extends Controller
 
             $works = PortfolioItem::where('approval_status', ApprovalStatus::Approved)
                 ->where('is_hidden_by_owner', false)
+                    ->whereNull('taken_down_at')
                 ->whereHas('studentProfile', fn ($q) => $q->where('visibility', ProfileVisibility::Public))
                 ->get(['slug', 'problem_statement', 'process_and_role', 'outcome_summary', 'updated_at']);
 

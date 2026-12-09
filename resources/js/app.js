@@ -9,24 +9,34 @@ import {
     Check,
     ChevronDown,
     ChevronRight,
+    Copy,
+    Download,
+    ExternalLink,
+    Eye,
+    EyeOff,
     FileCheck2,
     GraduationCap,
+    Heart,
     Home,
     LogIn,
     LogOut,
     Megaphone,
     Menu,
+    MessageSquare,
     Pencil,
     Plus,
     Search,
     Settings,
+    Share2,
     ShieldCheck,
+    Tag,
     Trash2,
     Users,
     X,
     createIcons,
 } from 'lucide';
 import { initMotion } from './motion';
+import { initSpa } from './spa';
 
 window.Alpine = Alpine;
 Alpine.start();
@@ -42,18 +52,27 @@ const initUi = () => {
             Check,
             ChevronDown,
             ChevronRight,
+            Copy,
+            Download,
+            ExternalLink,
+            Eye,
+            EyeOff,
             FileCheck2,
             GraduationCap,
+            Heart,
             Home,
             LogIn,
             LogOut,
             Megaphone,
             Menu,
+            MessageSquare,
             Pencil,
             Plus,
             Search,
             Settings,
+            Share2,
             ShieldCheck,
+            Tag,
             Trash2,
             Users,
             X,
@@ -66,8 +85,13 @@ const initUi = () => {
     initMotion();
 };
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initUi);
-} else {
+const startApp = () => {
     initUi();
+    initSpa(initUi);
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startApp);
+} else {
+    startApp();
 }

@@ -5,9 +5,9 @@
 
 @php
     $variantClasses = match ($variant) {
-        'ice' => 'bg-secondary text-secondary-foreground rounded-2xl border border-border',
-        'elevated' => 'bg-card text-card-foreground rounded-[28px] border border-border shadow-sm',
-        default => 'bg-card text-card-foreground rounded-2xl border border-border',
+        'ice' => 'bg-[#fafbfc] text-[#0f172a] rounded-none border border-slate-300',
+        'elevated' => 'bg-white text-[#0f172a] rounded-none border border-slate-300',
+        default => 'bg-white text-[#0f172a] rounded-none border border-slate-300',
     };
 
     $paddingClasses = match ($padding) {

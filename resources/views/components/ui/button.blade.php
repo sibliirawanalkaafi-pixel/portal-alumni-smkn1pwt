@@ -23,7 +23,8 @@
         default => 'px-5 py-2.5 text-sm',
     };
 
-    $classes = "inline-flex items-center justify-center gap-1.5 rounded-full font-semibold transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30 disabled:opacity-50 disabled:pointer-events-none {$variantClasses} {$sizeClasses}";
+    $radiusClass = $variant === 'pill' ? 'rounded-full' : 'rounded-none';
+    $classes = "inline-flex items-center justify-center gap-1.5 {$radiusClass} font-semibold transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30 disabled:opacity-50 disabled:pointer-events-none {$variantClasses} {$sizeClasses}";
 @endphp
 
 @if ($href)

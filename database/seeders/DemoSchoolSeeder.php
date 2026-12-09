@@ -16,12 +16,14 @@ use App\Enums\VerificationStatus;
 use App\Models\Certificate;
 use App\Models\GraduationRecord;
 use App\Models\Major;
+use App\Models\PortfolioComment;
 use App\Models\PortfolioItem;
 use App\Models\SchoolAnnouncement;
 use App\Models\Skill;
 use App\Models\StudentProfile;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class DemoSchoolSeeder extends Seeder
@@ -136,7 +138,7 @@ class DemoSchoolSeeder extends Seeder
             ]
         );
 
-        $bioLong = implode(' ', array_fill(0, 18, 'Lulusan Rekayasa Perangkat Lunak SMK Negeri 1 yang berpengalaman merancang aplikasi sistem informasi sekolah, REST API Laravel, serta pengelolaan basis data MySQL pada proyek PKL dan UKK.'));
+        $bioLong = 'Saya adalah lulusan kompetensi keahlian Rekayasa Perangkat Lunak (RPL) SMK Negeri 1 Purwokerto angkatan 2025 yang memiliki fokus kuat pada pengembangan aplikasi web berbasis Laravel dan manajemen basis data MySQL. Selama menempuh pendidikan dari kelas XI hingga XII, saya aktif mengerjakan berbagai proyek sistem informasi sekolah, merancang arsitektur REST API yang terstruktur, serta menerapkan pengujian otomatis untuk memastikan keandalan fitur sebelum dirilis. Pengalaman Praktik Kerja Lapangan (PKL) di industri perangkat lunak lokal melatih saya bekerja dalam tim menggunakan alur Git, menyusun dokumentasi teknis, serta menerjemahkan kebutuhan operasional pengguna menjadi antarmuka yang cepat, aman, dan mudah digunakan oleh staf administrasi maupun teknisi laboratorium.';
 
         $alumniProfile = StudentProfile::updateOrCreate(
             ['user_id' => $alumniUser->id],
@@ -186,7 +188,9 @@ class DemoSchoolSeeder extends Seeder
                 'category' => PortfolioCategory::Ukk,
                 'source_type' => PortfolioSourceType::SchoolLogbook,
                 'period_label' => 'UKK 2025',
-                'organization_name' => 'SMK Negeri 1 Nusantara',
+                'organization_name' => 'SMK Negeri 1 Purwokerto',
+                'cover_image_path' => 'images/karya/rpl-inventaris.jpg',
+                'keywords' => 'Laravel, MySQL, Inventaris Lab, UKK RPL, Sistem Informasi',
                 'problem_statement' => implode(' ', array_fill(0, 12, 'Pencatatan peminjaman perangkat keras dan inventaris laboratorium RPL sebelumnya masih dilakukan secara manual menggunakan buku catatan kertas sehingga rawan selisih stok.')),
                 'process_and_role' => implode(' ', array_fill(0, 12, 'Saya merancang skema basis data MySQL, membuat modul peminjaman berbasis Laravel Blade SSR, autentikasi petugas lab, serta pencetakan laporan stok harian otomatis.')),
                 'outcome_summary' => implode(' ', array_fill(0, 12, 'Aplikasi berhasil memangkas waktu rekapitulasi barang hingga tujuh puluh persen dan digunakan langsung oleh teknisi laboratorium pada ujian kompetensi keahlian.')),
@@ -196,9 +200,28 @@ class DemoSchoolSeeder extends Seeder
                 'teacher_endorsement_note' => 'Karya UKK terbaik dengan struktur database rapi dan pengujian lengkap.',
                 'is_locked' => true,
                 'is_hidden_by_owner' => false,
+                'views_count' => 148,
+                'likes_count' => 24,
             ]
         );
         $portfolio->skills()->sync([$laravelSkill->id, $mysqlSkill->id]);
+        DB::table('portfolio_items')
+            ->where('id', $portfolio->id)
+            ->update([
+                'cover_image_path' => 'images/karya/rpl-inventaris.jpg',
+                'keywords' => 'Laravel, MySQL, Inventaris Lab, UKK RPL, Sistem Informasi',
+                'views_count' => max(148, (int) $portfolio->views_count),
+                'likes_count' => max(24, (int) $portfolio->likes_count),
+            ]);
+        PortfolioComment::firstOrCreate(
+            ['portfolio_item_id' => $portfolio->id, 'author_name' => 'Pak Hendra Wijaya, S.Kom'],
+            [
+                'user_id' => $teacherRpl->id,
+                'author_role' => 'Guru Pembimbing',
+                'body' => 'Implementasi pencatatan barang keluar-masuk sudah dipakai langsung oleh teknisi lab selama ujian berlangsung.',
+                'is_approved' => true,
+            ]
+        );
 
         Certificate::firstOrCreate(
             [
@@ -238,7 +261,7 @@ class DemoSchoolSeeder extends Seeder
                 'teacher' => $teacherTkj,
                 'slug' => 'dimas-pratama-tkj-2025',
                 'headline' => 'Network Operations Engineer (NOC)',
-                'bio' => implode(' ', array_fill(0, 14, 'Lulusan Teknik Komputer dan Jaringan SMK Negeri 1 Nusantara yang terbiasa menangani konfigurasi routing MikroTik, manajemen VLAN gedung bertingkat, serta administrasi Linux Server untuk layanan monitoring jaringan sekolah dan mitra ISP.')),
+                'bio' => 'Saya merupakan lulusan jurusan Teknik Komputer dan Jaringan (TKJ) SMK Negeri 1 Purwokerto angkatan 2025 yang mendalami administrasi infrastruktur jaringan, routing MikroTik, serta pengelolaan server berbasis Linux. Selama mengikuti program Praktik Kerja Lapangan di penyedia layanan internet dan proyek Uji Kompetensi Keahlian, saya terbiasa merancang segmentasi VLAN untuk gedung bertingkat, mengonfigurasi firewall dan manajemen bandwidth, serta membangun sistem pemantauan latensi secara real-time. Kini saya berkarya sebagai Network Operations Engineer (NOC) yang menangani pemeliharaan jalur backbone, troubleshooting gangguan koneksi pelanggan korporasi, serta memastikan tingkat ketersediaan layanan jaringan tetap stabil sepanjang hari.',
                 'career_status' => CareerStatus::Working,
                 'company' => 'PT Akses Lintas Data',
                 'role' => 'Junior Network Engineer',
@@ -247,12 +270,16 @@ class DemoSchoolSeeder extends Seeder
                 'skills' => [$mikrotikSkill, $linuxSkill],
                 'work_slug' => 'implementasi-failover-mikrotik-vlan-smkn1',
                 'work_title' => 'Implementasi Failover Dual-ISP MikroTik & VLAN Sekolah',
+                'work_cover' => 'images/karya/tkj-mikrotik.jpg',
+                'work_keywords' => 'MikroTik, VLAN, Failover Dual-ISP, Linux Server, Jaringan TKJ',
+                'work_views' => 214,
+                'work_likes' => 31,
                 'work_category' => PortfolioCategory::Pkl,
                 'work_period' => 'PKL 2025',
                 'work_org' => 'PT Akses Lintas Data',
-                'work_problem' => implode(' ', array_fill(0, 8, 'Jaringan laboratorium dan administrasi sekolah kerap mengalami gangguan koneksi saat jalur utama ISP mengalami penurunan kualitas maupun putus mendadak di jam belajar.')),
-                'work_process' => implode(' ', array_fill(0, 8, 'Saya merancang topologi VLAN terpisah per unit, menerapkan failover gateway otomatis pada router MikroTik, serta memasang server monitoring berbasis Linux untuk memantau latensi harian.')),
-                'work_outcome' => implode(' ', array_fill(0, 8, 'Ketersediaan jaringan meningkat hingga sembilan puluh sembilan persen selama masa uji coba dan dokumentasi topologi dijadikan standar operasional teknisi lab.')),
+                'work_problem' => 'Jaringan laboratorium praktik dan ruang administrasi SMK Negeri 1 Purwokerto kerap mengalami gangguan koneksi saat jalur utama ISP mengalami penurunan kualitas maupun putus mendadak di jam belajar efektif, sehingga menghambat ujian berbasis komputer dan aktivitas layanan tata usaha.',
+                'work_process' => 'Saya merancang ulang topologi jaringan dengan memisahkan segmen VLAN per unit ruang, menerapkan mekanisme failover dual-ISP otomatis pada router MikroTik menggunakan pengecekan gateway berkala, serta memasang server monitoring berbasis Linux untuk memantau trafik dan latensi harian.',
+                'work_outcome' => 'Setelah diimplementasikan dan diuji beban penuh, ketersediaan koneksi jaringan meningkat hingga sembilan puluh sembilan persen dengan perpindahan jalur cadangan di bawah lima detik. Dokumentasi topologi ini kemudian dijadikan standar operasional bagi teknisi laboratorium sekolah.',
                 'endorsement' => 'Topologi jaringan solid, konfigurasi firewall dan failover berjalan stabil saat uji beban.',
                 'cert_number' => 'BNSP-TKJ-2025-0044',
                 'cert_title' => 'Sertifikat Kompetensi Administrasi Infrastruktur Jaringan',
@@ -268,7 +295,7 @@ class DemoSchoolSeeder extends Seeder
                 'teacher' => $teacherDkv,
                 'slug' => 'nayla-putri-maharani-dkv-2025',
                 'headline' => 'Founder Studio Desain & UI/UX Freelancer',
-                'bio' => implode(' ', array_fill(0, 14, 'Lulusan Desain Komunikasi Visual SMK Negeri 1 Nusantara yang berfokus pada perancangan identitas merek UMKM, sistem desain antarmuka Figma UI/UX, dan produksi aset vektor komersial dengan pendekatan riset pengguna yang terukur.')),
+                'bio' => 'Sebagai lulusan Desain Komunikasi Visual (DKV) SMK Negeri 1 Purwokerto angkatan 2025, saya berfokus pada perancangan identitas merek untuk pelaku UMKM lokal, sistem desain antarmuka UI/UX menggunakan Figma, serta produksi aset vektor komersial di Adobe Illustrator. Sejak kelas XI saya rutin mengikuti pameran karya jurusan dan proyek kolaborasi industri yang melatih kepekaan tipografi, komposisi warna, dan riset kebutuhan pengguna. Saat ini saya merintis Karsa Visual Studio untuk membantu usaha kecil membangun tampilan kemasan produk, katalog digital interaktif, dan pedoman merek yang konsisten agar lebih kompetitif di pasar ritel modern maupun lokapasar.',
                 'career_status' => CareerStatus::Entrepreneur,
                 'company' => 'Karsa Visual Studio',
                 'role' => 'Brand & UI/UX Designer',
@@ -277,12 +304,16 @@ class DemoSchoolSeeder extends Seeder
                 'skills' => [$figmaSkill, $illustratorSkill],
                 'work_slug' => 'rebranding-kemasan-umkm-batik-nusantara',
                 'work_title' => 'Rebranding Identitas & Prototipe Katalog Digital UMKM Batik',
+                'work_cover' => 'images/karya/dkv-batik.jpg',
+                'work_keywords' => 'UI/UX Figma, Branding UMKM, Adobe Illustrator, Katalog Digital, DKV',
+                'work_views' => 186,
+                'work_likes' => 29,
                 'work_category' => PortfolioCategory::Project,
                 'work_period' => 'Proyek XII 2025',
                 'work_org' => 'Sentra Batik Nusantara',
-                'work_problem' => implode(' ', array_fill(0, 8, 'Produk UMKM batik lokal memiliki kualitas kain unggul namun kemasan dan katalog pemesanannya masih belum seragam sehingga sulit menembus pasar ritel modern.')),
-                'work_process' => implode(' ', array_fill(0, 8, 'Saya menyusun pedoman identitas visual di Adobe Illustrator, merancang prototipe katalog interaktif menggunakan Figma, dan melakukan uji keterbacaan bersama pemilik usaha.')),
-                'work_outcome' => implode(' ', array_fill(0, 8, 'Sistem kemasan baru meningkatkan daya tarik display pameran sekolah serta mempercepat alur pemesanan grosir melalui katalog digital yang siap pakai.')),
+                'work_problem' => 'Banyak produk UMKM batik lokal di Purwokerto memiliki kualitas kain dan motif yang unggul, namun kemasan produk serta katalog pemesanan grosirnya masih dibuat seadanya dan belum seragam sehingga menyulitkan mitra ritel modern memahami spesifikasi produk.',
+                'work_process' => 'Saya melakukan wawancara singkat dengan perajin batik, menyusun pedoman identitas visual dan desain kemasan di Adobe Illustrator, lalu merancang prototipe katalog pemesanan digital yang interaktif di Figma lengkap dengan panduan ukuran dan varian motif.',
+                'work_outcome' => 'Sistem kemasan baru berhasil meningkatkan daya tarik display produk saat pameran karya sekolah dan mempercepat alur pemesanan grosir melalui katalog digital yang langsung digunakan oleh mitra usaha untuk mempresentasikan koleksinya ke pembeli luar kota.',
                 'endorsement' => 'Eksekusi tipografi, hierarki visual, dan komponen prototipe sangat matang untuk tingkat SMK.',
                 'cert_number' => 'BNSP-DKV-2025-0045',
                 'cert_title' => 'Sertifikat Kompetensi Desain Grafis & Antarmuka Digital',
@@ -298,7 +329,7 @@ class DemoSchoolSeeder extends Seeder
                 'teacher' => $teacherAkl,
                 'slug' => 'rizky-maulana-akl-2025',
                 'headline' => 'Mahasiswa Akuntansi & Asisten Pembukuan',
-                'bio' => implode(' ', array_fill(0, 14, 'Lulusan Akuntansi dan Keuangan Lembaga SMK Negeri 1 Nusantara yang menempuh studi sarjana akuntansi sambil membantu penyusunan laporan keuangan UMKM, rekonsiliasi bank, dan pelaporan perpajakan menggunakan Accurate Accounting.')),
+                'bio' => 'Saya adalah lulusan Akuntansi dan Keuangan Lembaga (AKL) SMK Negeri 1 Purwokerto angkatan 2025 yang saat ini melanjutkan studi D4 Akuntansi Keuangan sekaligus aktif sebagai asisten pembukuan untuk usaha mikro dan koperasi. Selama bersekolah, saya menguasai siklus akuntansi perusahaan dagang dan jasa, rekonsiliasi kas dan bank, penyusunan laporan laba rugi serta neraca, hingga pelaporan perpajakan dasar menggunakan Accurate Accounting. Melalui berbagai studi kasus Uji Kompetensi Keahlian, saya terbiasa menjaga ketelitian pencatatan transaksi, melakukan audit silang dokumen bukti kas, dan menyajikan laporan keuangan bulanan yang tepat waktu dan akuntabel.',
                 'career_status' => CareerStatus::Studying,
                 'company' => 'Politeknik Negeri Jakarta',
                 'role' => 'D4 Akuntansi Keuangan',
@@ -307,12 +338,16 @@ class DemoSchoolSeeder extends Seeder
                 'skills' => [$accountingSkill, $taxSkill],
                 'work_slug' => 'digitalisasi-siklus-akuntansi-koperasi-sekolah',
                 'work_title' => 'Digitalisasi Siklus Akuntansi & Pajak Koperasi Sekolah',
+                'work_cover' => 'images/karya/akl-akuntansi.jpg',
+                'work_keywords' => 'Accurate Accounting, Siklus Akuntansi, Perpajakan, Koperasi Sekolah, AKL',
+                'work_views' => 132,
+                'work_likes' => 19,
                 'work_category' => PortfolioCategory::Ukk,
                 'work_period' => 'UKK 2025',
-                'work_org' => 'Koperasi Siswa SMKN 1 Nusantara',
-                'work_problem' => implode(' ', array_fill(0, 8, 'Rekapitulasi transaksi penjualan harian dan perhitungan sisa hasil usaha koperasi sekolah sebelumnya sering terlambat karena pencatatan masih tersebar di beberapa buku kas.')),
-                'work_process' => implode(' ', array_fill(0, 8, 'Saya memigrasikan daftar akun ke sistem Accurate Accounting, menyusun jurnal penyesuaian akhir periode, serta menyiapkan lembar kerja perhitungan pajak sederhana.')),
-                'work_outcome' => implode(' ', array_fill(0, 8, 'Laporan laba rugi dan neraca saldo kini dapat diterbitkan tepat waktu setiap akhir bulan dengan selisih rekonsiliasi kas nol rupiah.')),
+                'work_org' => 'Koperasi Siswa SMKN 1 Purwokerto',
+                'work_problem' => 'Rekapitulasi transaksi penjualan harian, kartu persediaan barang, dan perhitungan sisa hasil usaha pada koperasi siswa sekolah sebelumnya sering terlambat disusun karena pencatatan masih tersebar di beberapa buku kas manual yang rawan salah hitung.',
+                'work_process' => 'Saya melakukan inventarisasi saldo awal, memigrasikan daftar kode akun ke dalam sistem Accurate Accounting, mencatat jurnal transaksi harian beserta jurnal penyesuaian akhir periode, serta menyiapkan lembar kerja perhitungan kewajiban pajak sederhana.',
+                'work_outcome' => 'Laporan laba rugi, neraca saldo, dan rincian arus kas koperasi kini dapat diterbitkan tepat waktu setiap akhir bulan dengan selisih rekonsiliasi kas nol rupiah sehingga memudahkan pengurus melakukan evaluasi stok barang.',
                 'endorsement' => 'Ketelitian jurnal penyesuaian dan kepatuhan klasifikasi akun pajak dinilai sangat baik.',
                 'cert_number' => 'BNSP-AKL-2025-0046',
                 'cert_title' => 'Sertifikat Kompetensi Teknisi Akuntansi Yunior',
@@ -373,6 +408,8 @@ class DemoSchoolSeeder extends Seeder
                     'source_type' => PortfolioSourceType::SchoolLogbook,
                     'period_label' => $data['work_period'],
                     'organization_name' => $data['work_org'],
+                    'cover_image_path' => $data['work_cover'],
+                    'keywords' => $data['work_keywords'],
                     'problem_statement' => $data['work_problem'],
                     'process_and_role' => $data['work_process'],
                     'outcome_summary' => $data['work_outcome'],
@@ -382,9 +419,28 @@ class DemoSchoolSeeder extends Seeder
                     'teacher_endorsement_note' => $data['endorsement'],
                     'is_locked' => true,
                     'is_hidden_by_owner' => false,
+                    'views_count' => $data['work_views'],
+                    'likes_count' => $data['work_likes'],
                 ]
             );
             $work->skills()->sync(collect($data['skills'])->pluck('id')->all());
+            DB::table('portfolio_items')
+                ->where('id', $work->id)
+                ->update([
+                    'cover_image_path' => $data['work_cover'],
+                    'keywords' => $data['work_keywords'],
+                    'views_count' => max($data['work_views'], (int) $work->views_count),
+                    'likes_count' => max($data['work_likes'], (int) $work->likes_count),
+                ]);
+            PortfolioComment::firstOrCreate(
+                ['portfolio_item_id' => $work->id, 'author_name' => $data['teacher']->name],
+                [
+                    'user_id' => $data['teacher']->id,
+                    'author_role' => 'Guru Pembimbing',
+                    'body' => $data['endorsement'],
+                    'is_approved' => true,
+                ]
+            );
 
             Certificate::firstOrCreate(
                 [

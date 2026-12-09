@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
+use App\Models\PasswordResetRequest;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,6 +21,35 @@ class AuthController extends Controller
     public function showLogin(): View
     {
         return view('auth.login');
+    }
+
+    public function showForgotPassword(): View
+    {
+        return view('auth.forgot-password');
+    }
+
+    public function storePasswordResetRequest(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'identifier' => ['required', 'string', 'max:150'],
+            'requester_name' => ['required', 'string', 'max:120'],
+            'reason' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        $identifier = trim($validated['identifier']);
+        $matchedUser = preg_match('/^\d{10}$/', $identifier) === 1
+            ? User::where('nisn', $identifier)->first()
+            : User::where('email', $identifier)->first();
+
+        PasswordResetRequest::create([
+            'user_id' => $matchedUser?->id,
+            'identifier' => $identifier,
+            'requester_name' => trim($validated['requester_name']),
+            'reason' => $validated['reason'] ? trim($validated['reason']) : null,
+            'status' => 'pending',
+        ]);
+
+        return back()->with('status', 'Permintaan reset kata sandi telah dikirim ke Tata Usaha. Silakan hubungi TU atau wali kelas untuk mendapatkan kata sandi sementara.');
     }
 
     public function login(Request $request): RedirectResponse

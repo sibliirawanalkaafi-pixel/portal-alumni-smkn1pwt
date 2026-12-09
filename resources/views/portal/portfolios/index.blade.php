@@ -41,8 +41,16 @@
                         @if ($item->is_hidden_by_owner)
                             <x-ui.badge variant="destructive">Disembunyikan</x-ui.badge>
                         @endif
+                        @if ($item->isTakenDown())
+                            <x-ui.badge variant="destructive">Di-Take Down Admin</x-ui.badge>
+                        @endif
                     </div>
                     <p class="text-xs text-muted-foreground">Total narasi: {{ $item->combinedNarrativeWordCount() }} kata &middot; Sumber: {{ $item->source_type->value }}</p>
+                    @if ($item->isTakenDown())
+                        <x-ui.alert variant="destructive" class="text-xs px-3 py-1.5 inline-block">
+                            <strong>Di-Take Down oleh Admin TU:</strong> {{ $item->taken_down_reason }}
+                        </x-ui.alert>
+                    @endif
                     @if ($item->teacher_endorsement_note)
                         <x-ui.alert variant="info" class="text-xs px-3 py-1.5 inline-block">
                             <strong>Catatan Guru:</strong> {{ $item->teacher_endorsement_note }}

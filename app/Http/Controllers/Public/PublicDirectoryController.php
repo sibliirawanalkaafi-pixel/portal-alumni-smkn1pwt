@@ -10,11 +10,15 @@ use App\Enums\ProfileVisibility;
 use App\Enums\VerificationStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Major;
+use App\Models\PortfolioComment;
 use App\Models\PortfolioItem;
 use App\Models\SchoolAnnouncement;
 use App\Models\Skill;
 use App\Models\StudentProfile;
 use App\Support\JsonLd;
+use App\Support\PublicPortalCache;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
@@ -29,15 +33,9 @@ class PublicDirectoryController extends Controller
             'portfolioItems' => fn ($q) => $q
                 ->where('approval_status', ApprovalStatus::Approved)
                 ->where('is_hidden_by_owner', false)
+                ->whereNull('taken_down_at')
                 ->whereHas('studentProfile', fn ($pq) => $pq->where('visibility', ProfileVisibility::Public)),
         ])->orderBy('name')->get();
-
-        $featuredAlumni = StudentProfile::with(['user', 'major', 'skills'])
-            ->where('seo_indexable', true)
-            ->latest('updated_at')
-            ->limit(6)
-            ->get()
-            ->map(fn (StudentProfile $p) => $this->toPublicProfileCard($p));
 
         $cohorts = StudentProfile::where('seo_indexable', true)
             ->selectRaw('cohort_year, COUNT(*) as total')
@@ -49,79 +47,102 @@ class PublicDirectoryController extends Controller
             'studentProfiles' => fn ($q) => $q->where('seo_indexable', true),
         ])->orderByDesc('student_profiles_count')->limit(12)->get();
 
-        $careerCounts = StudentProfile::where('lifecycle_status', LifecycleStatus::Graduated)
-            ->selectRaw('career_status, COUNT(*) as total')
-            ->groupBy('career_status')
-            ->pluck('total', 'career_status');
-
-        $workingCount = (int) ($careerCounts[CareerStatus::Working->value] ?? 0);
-        $studyingCount = (int) ($careerCounts[CareerStatus::Studying->value] ?? 0);
-        $entrepreneurCount = (int) ($careerCounts[CareerStatus::Entrepreneur->value] ?? 0);
-
-        $schoolStats = [
-            'majors_count' => $majors->count(),
-            'alumni_count' => (int) $careerCounts->sum(),
-            'works_count' => PortfolioItem::where('approval_status', ApprovalStatus::Approved)
-                ->where('is_hidden_by_owner', false)
-                ->whereHas('studentProfile', fn ($q) => $q->where('visibility', ProfileVisibility::Public))
-                ->count(),
-            'tracer_absorbed_count' => $workingCount + $studyingCount + $entrepreneurCount,
-            'working_count' => $workingCount,
-            'studying_count' => $studyingCount,
-            'entrepreneur_count' => $entrepreneurCount,
-        ];
-
-        $featuredWorks = PortfolioItem::with(['studentProfile.user', 'studentProfile.major', 'skills'])
-            ->where('approval_status', ApprovalStatus::Approved)
-            ->where('is_hidden_by_owner', false)
-            ->whereHas('studentProfile', fn ($q) => $q->where('visibility', ProfileVisibility::Public))
-            ->latest()
-            ->limit(3)
-            ->get()
-            ->map(fn (PortfolioItem $w) => $this->toPublicWorkCard($w));
-
         $announcements = SchoolAnnouncement::published()->limit(3)->get();
 
-        $jsonLd = JsonLd::encode([
-            '@context' => 'https://schema.org',
-            '@graph' => [
-                [
-                    '@type' => 'WebSite',
-                    'name' => config('app.name', 'Portal Alumni SMK'),
-                    'url' => url('/'),
-                    'potentialAction' => [
-                        '@type' => 'SearchAction',
-                        'target' => url('/alumni').'?q={search_term_string}',
-                        'query-input' => 'required name=search_term_string',
+        $cached = PublicPortalCache::rememberHome(function () use ($majors): array {
+            $featuredAlumni = StudentProfile::with(['user', 'major', 'skills'])
+                ->where('seo_indexable', true)
+                ->latest('updated_at')
+                ->limit(6)
+                ->get()
+                ->map(fn (StudentProfile $p) => $this->toPublicProfileCard($p))
+                ->all();
+
+            $careerCounts = StudentProfile::where('lifecycle_status', LifecycleStatus::Graduated)
+                ->selectRaw('career_status, COUNT(*) as total')
+                ->groupBy('career_status')
+                ->pluck('total', 'career_status');
+
+            $workingCount = (int) ($careerCounts[CareerStatus::Working->value] ?? 0);
+            $studyingCount = (int) ($careerCounts[CareerStatus::Studying->value] ?? 0);
+            $entrepreneurCount = (int) ($careerCounts[CareerStatus::Entrepreneur->value] ?? 0);
+
+            $schoolStats = [
+                'majors_count' => $majors->count(),
+                'alumni_count' => (int) $careerCounts->sum(),
+                'works_count' => PortfolioItem::where('approval_status', ApprovalStatus::Approved)
+                    ->where('is_hidden_by_owner', false)
+                    ->whereNull('taken_down_at')
+                    ->whereHas('studentProfile', fn ($q) => $q->where('visibility', ProfileVisibility::Public))
+                    ->count(),
+                'tracer_absorbed_count' => $workingCount + $studyingCount + $entrepreneurCount,
+                'working_count' => $workingCount,
+                'studying_count' => $studyingCount,
+                'entrepreneur_count' => $entrepreneurCount,
+            ];
+
+            $featuredWorks = PortfolioItem::with(['studentProfile.user', 'studentProfile.major', 'skills'])
+                ->where('approval_status', ApprovalStatus::Approved)
+                ->where('is_hidden_by_owner', false)
+                ->whereNull('taken_down_at')
+                ->whereHas('studentProfile', fn ($q) => $q->where('visibility', ProfileVisibility::Public))
+                ->latest()
+                ->limit(3)
+                ->get()
+                ->map(fn (PortfolioItem $w) => $this->toPublicWorkCard($w))
+                ->all();
+
+            $jsonLd = JsonLd::encode([
+                '@context' => 'https://schema.org',
+                '@graph' => [
+                    [
+                        '@type' => 'WebSite',
+                        'name' => config('app.name', 'Portal Alumni SMK'),
+                        'url' => url('/'),
+                        'potentialAction' => [
+                            '@type' => 'SearchAction',
+                            'target' => url('/alumni').'?q={search_term_string}',
+                            'query-input' => 'required name=search_term_string',
+                        ],
+                    ],
+                    [
+                        '@type' => 'EducationalOrganization',
+                        'name' => 'SMK Negeri 1 Purwokerto',
+                        'url' => url('/'),
+                        'description' => 'Portal resmi kelulusan, logbook karya siswa, dan direktori alumni terverifikasi SMK Negeri 1 Purwokerto.',
                     ],
                 ],
-                [
-                    '@type' => 'EducationalOrganization',
-                    'name' => 'SMK Negeri 1 Nusantara',
-                    'url' => url('/'),
-                    'description' => 'Portal resmi kelulusan, logbook karya siswa, dan direktori alumni terverifikasi SMK Negeri 1 Nusantara.',
-                ],
-            ],
-        ]);
+            ]);
+
+            return [
+                'featuredAlumni' => $featuredAlumni,
+                'schoolStats' => $schoolStats,
+                'featuredWorks' => $featuredWorks,
+                'robotsContent' => 'index, follow',
+                'jsonLd' => $jsonLd,
+            ];
+        });
 
         return view('public.home', [
             'majors' => $majors,
-            'featuredAlumni' => $featuredAlumni,
             'cohorts' => $cohorts,
             'skills' => $skills,
-            'schoolStats' => $schoolStats,
-            'featuredWorks' => $featuredWorks,
             'announcements' => $announcements,
-            'robotsContent' => 'index, follow',
-            'jsonLd' => $jsonLd,
+            'featuredAlumni' => collect($cached['featuredAlumni']),
+            'schoolStats' => $cached['schoolStats'],
+            'featuredWorks' => collect($cached['featuredWorks']),
+            'robotsContent' => $cached['robotsContent'],
+            'jsonLd' => $cached['jsonLd'],
         ]);
     }
 
     public function karyaIndex(Request $request): View
     {
         $query = PortfolioItem::with(['studentProfile.user', 'studentProfile.major', 'skills'])
+            ->withCount(['comments' => fn ($q) => $q->where('is_approved', true)])
             ->where('approval_status', ApprovalStatus::Approved)
             ->where('is_hidden_by_owner', false)
+                    ->whereNull('taken_down_at')
             ->whereHas('studentProfile', fn ($q) => $q->where('visibility', ProfileVisibility::Public));
 
         if ($majorSlug = $request->string('jurusan')->trim()->value()) {
@@ -143,11 +164,13 @@ class PublicDirectoryController extends Controller
                         ->orWhere('title', 'like', "%{$search}%");
                 } else {
                     $q->where('title', 'like', "%{$search}%")
+                        ->orWhere('keywords', 'like', "%{$search}%")
                         ->orWhere('problem_statement', 'like', "%{$search}%")
                         ->orWhere('outcome_summary', 'like', "%{$search}%");
                 }
 
-                $q->orWhereHas('studentProfile.user', fn ($uq) => $uq->where('name', 'like', "%{$search}%"))
+                $q->orWhere('keywords', 'like', "%{$search}%")
+                    ->orWhereHas('studentProfile.user', fn ($uq) => $uq->where('name', 'like', "%{$search}%"))
                     ->orWhereHas('skills', fn ($sq) => $sq->where('name', 'like', "%{$search}%"));
             });
         }
@@ -238,6 +261,7 @@ class PublicDirectoryController extends Controller
             'portfolioItems' => fn ($q) => $q
                 ->where('approval_status', ApprovalStatus::Approved)
                 ->where('is_hidden_by_owner', false)
+                    ->whereNull('taken_down_at')
                 ->with('skills')
                 ->latest(),
             'certificates' => fn ($q) => $q
@@ -302,12 +326,18 @@ class PublicDirectoryController extends Controller
         return $response;
     }
 
-    public function portfolioShow(string $slug): Response
+    public function portfolioShow(Request $request, string $slug): Response
     {
-        $item = PortfolioItem::with(['studentProfile.user', 'studentProfile.major', 'skills'])
+        $item = PortfolioItem::with([
+            'studentProfile.user',
+            'studentProfile.major',
+            'skills',
+            'comments' => fn ($q) => $q->where('is_approved', true)->latest(),
+        ])
             ->where('slug', $slug)
             ->where('approval_status', ApprovalStatus::Approved)
             ->where('is_hidden_by_owner', false)
+                    ->whereNull('taken_down_at')
             ->firstOrFail();
 
         $owner = $item->studentProfile;
@@ -315,13 +345,28 @@ class PublicDirectoryController extends Controller
             abort(404);
         }
 
+        $viewedIds = $request->session()->get('viewed_portfolios', []);
+        $viewsCount = (int) $item->views_count;
+        if (! in_array($item->id, $viewedIds, true)) {
+            DB::table('portfolio_items')->where('id', $item->id)->increment('views_count');
+            $viewedIds[] = $item->id;
+            $request->session()->put('viewed_portfolios', $viewedIds);
+            $viewsCount++;
+        }
+
+        $likedIds = $request->session()->get('liked_portfolios', []);
+        $isLikedByVisitor = in_array($item->id, $likedIds, true);
+
         $isOwnerPublic = $owner->visibility === ProfileVisibility::Public;
         $isIndexable = $isOwnerPublic && $item->combinedNarrativeWordCount() >= 120;
         $robotsContent = $isIndexable
             ? 'index, follow'
             : ($owner->visibility === ProfileVisibility::Unlisted ? 'noindex, nofollow' : 'noindex, follow');
 
+        $keywords = $item->keywordList();
+
         $vm = [
+            'id' => $item->id,
             'title' => $item->title,
             'slug' => $item->slug,
             'category_label' => $item->category->label(),
@@ -332,15 +377,47 @@ class PublicDirectoryController extends Controller
             'outcome_summary' => $item->outcome_summary,
             'demo_url' => $item->demo_url,
             'repo_url' => $item->repo_url,
-            'cover_image_url' => $item->cover_image_path ? asset('storage/'.$item->cover_image_path) : null,
+            'cover_image_url' => $item->coverImageUrl(),
+            'keywords' => $keywords,
+            'views_count' => $viewsCount,
+            'likes_count' => (int) $item->likes_count,
+            'liked_by_visitor' => $isLikedByVisitor,
+            'comments_count' => $item->comments->count(),
+            'published_at_label' => ($item->reviewed_at ?? $item->created_at)?->translatedFormat('d M Y'),
             'teacher_endorsement_note' => $item->teacher_endorsement_note,
             'skills' => $item->skills->map(fn ($s) => ['name' => $s->name, 'slug' => $s->slug])->all(),
             'owner_name' => $owner->user->name,
             'owner_slug' => $owner->public_slug,
+            'owner_headline' => $owner->headline,
+            'owner_avatar_url' => $owner->avatar_path ? asset('storage/'.$owner->avatar_path) : null,
+            'owner_career_label' => $owner->career_status->label(),
+            'owner_company' => $owner->current_company_or_campus,
             'major_name' => $owner->major->name,
+            'major_code' => $owner->major->code,
             'major_slug' => $owner->major->slug,
             'cohort_year' => $owner->cohort_year,
         ];
+
+        $comments = $item->comments->map(fn (PortfolioComment $comment) => [
+            'author_name' => $comment->author_name,
+            'author_role' => $comment->author_role ?: 'Pengunjung',
+            'body' => $comment->body,
+            'created_at_human' => $comment->created_at?->diffForHumans() ?? 'Baru saja',
+        ])->all();
+
+        $relatedWorks = PortfolioItem::with(['studentProfile.user', 'studentProfile.major', 'skills'])
+            ->withCount(['comments' => fn ($q) => $q->where('is_approved', true)])
+            ->where('id', '!=', $item->id)
+            ->where('approval_status', ApprovalStatus::Approved)
+            ->where('is_hidden_by_owner', false)
+                    ->whereNull('taken_down_at')
+            ->whereHas('studentProfile', fn ($q) => $q->where('visibility', ProfileVisibility::Public))
+            ->orderByRaw('CASE WHEN EXISTS (SELECT 1 FROM student_profiles sp WHERE sp.id = portfolio_items.student_profile_id AND sp.major_id = ?) THEN 0 ELSE 1 END', [$owner->major_id])
+            ->latest('views_count')
+            ->limit(3)
+            ->get()
+            ->map(fn (PortfolioItem $w) => $this->toPublicWorkCard($w))
+            ->all();
 
         $jsonLd = JsonLd::encode([
             '@context' => 'https://schema.org',
@@ -355,7 +432,7 @@ class PublicDirectoryController extends Controller
                         'name' => $vm['owner_name'],
                         'url' => route('public.alumni.show', $vm['owner_slug']),
                     ],
-                    'keywords' => collect($vm['skills'])->pluck('name')->implode(', '),
+                    'keywords' => implode(', ', $keywords),
                 ],
                 [
                     '@type' => 'BreadcrumbList',
@@ -371,6 +448,8 @@ class PublicDirectoryController extends Controller
 
         $response = response()->view('public.karya-show', [
             'work' => $vm,
+            'comments' => $comments,
+            'relatedWorks' => $relatedWorks,
             'robotsContent' => $robotsContent,
             'jsonLd' => $jsonLd,
         ]);
@@ -380,6 +459,79 @@ class PublicDirectoryController extends Controller
         }
 
         return $response;
+    }
+
+    public function togglePortfolioLike(Request $request, string $slug): RedirectResponse|JsonResponse
+    {
+        $item = PortfolioItem::where('slug', $slug)
+            ->where('approval_status', ApprovalStatus::Approved)
+            ->where('is_hidden_by_owner', false)
+                    ->whereNull('taken_down_at')
+            ->firstOrFail();
+
+        $likedIds = $request->session()->get('liked_portfolios', []);
+        $alreadyLiked = in_array($item->id, $likedIds, true);
+
+        if ($alreadyLiked) {
+            $likedIds = array_values(array_diff($likedIds, [$item->id]));
+            DB::table('portfolio_items')
+                ->where('id', $item->id)
+                ->where('likes_count', '>', 0)
+                ->decrement('likes_count');
+            $liked = false;
+        } else {
+            $likedIds[] = $item->id;
+            DB::table('portfolio_items')
+                ->where('id', $item->id)
+                ->increment('likes_count');
+            $liked = true;
+        }
+
+        $request->session()->put('liked_portfolios', $likedIds);
+        $likesCount = (int) DB::table('portfolio_items')->where('id', $item->id)->value('likes_count');
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'liked' => $liked,
+                'likes_count' => $likesCount,
+            ]);
+        }
+
+        return back();
+    }
+
+    public function storePortfolioComment(Request $request, string $slug): RedirectResponse
+    {
+        $item = PortfolioItem::where('slug', $slug)
+            ->where('approval_status', ApprovalStatus::Approved)
+            ->where('is_hidden_by_owner', false)
+                    ->whereNull('taken_down_at')
+            ->firstOrFail();
+
+        $validated = $request->validate([
+            'author_name' => $request->user() ? ['nullable', 'string', 'max:100'] : ['required', 'string', 'max:100'],
+            'body' => ['required', 'string', 'min:3', 'max:1000'],
+        ]);
+
+        $user = $request->user();
+        $authorName = $user?->name ?? trim((string) $validated['author_name']);
+        $authorRole = $user ? match ($user->role->value) {
+            'teacher' => 'Guru Pembimbing',
+            'admin' => 'Admin Sekolah',
+            default => 'Siswa / Alumni',
+        } : 'Pengunjung';
+
+        PortfolioComment::create([
+            'portfolio_item_id' => $item->id,
+            'user_id' => $user?->id,
+            'author_name' => $authorName,
+            'author_role' => $authorRole,
+            'body' => trim((string) $validated['body']),
+            'is_approved' => true,
+        ]);
+
+        return redirect()->to(route('public.karya.show', $slug).'#komentar')
+            ->with('comment_status', 'Komentar Anda berhasil dipublikasikan.');
     }
 
     public function cohortHub(int $tahun): View
@@ -475,6 +627,7 @@ class PublicDirectoryController extends Controller
         $works = PortfolioItem::with(['studentProfile.user', 'studentProfile.major'])
             ->where('approval_status', ApprovalStatus::Approved)
             ->where('is_hidden_by_owner', false)
+                    ->whereNull('taken_down_at')
             ->whereHas('studentProfile', fn ($q) => $q->where('visibility', ProfileVisibility::Public))
             ->whereHas('skills', fn ($q) => $q->where('skills.id', $skill->id))
             ->latest()
@@ -534,7 +687,11 @@ class PublicDirectoryController extends Controller
             'period_label' => $work->period_label,
             'organization_name' => $work->organization_name,
             'outcome_excerpt' => str((string) $work->outcome_summary)->limit(140)->value(),
-            'cover_image_url' => $work->cover_image_path ? asset('storage/'.$work->cover_image_path) : null,
+            'cover_image_url' => $work->coverImageUrl(),
+            'keywords' => $work->keywordList(),
+            'views_count' => (int) $work->views_count,
+            'likes_count' => (int) $work->likes_count,
+            'comments_count' => (int) ($work->comments_count ?? $work->comments()->where('is_approved', true)->count()),
             'teacher_endorsement_note' => $work->teacher_endorsement_note,
             'owner_name' => $owner->user->name,
             'owner_slug' => $owner->public_slug,

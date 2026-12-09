@@ -77,7 +77,7 @@ test('home page displays school profile, stats, majors, featured works, and publ
     $response = $this->get('/');
     $response->assertOk();
 
-    $response->assertSee('SMK Negeri 1 Nusantara')
+    $response->assertSee('SMK Negeri 1 Purwokerto')
         ->assertSee('NPSN 20219312')
         ->assertSee('Rekayasa Perangkat Lunak')
         ->assertSee('Aplikasi Perpustakaan Digital')

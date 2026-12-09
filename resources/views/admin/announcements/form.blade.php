@@ -1,6 +1,6 @@
 @extends('layouts.dashboard')
 
-@section('title', ($announcement ? 'Edit Pengumuman' : 'Tambah Pengumuman').' — Admin TU')
+@section('title', ($announcement ? 'Edit Pengumuman' : 'Tambah Pengumuman').' â€” Admin TU')
 
 @section('meta')
     <meta name="robots" content="noindex, nofollow">
@@ -27,7 +27,7 @@
 
     <form method="POST"
         action="{{ $announcement ? route('admin.announcements.update', $announcement) : route('admin.announcements.store') }}"
-        class="bg-card rounded-2xl border border-border p-6 space-y-5">
+        class="bg-white rounded-none border border-slate-300 p-6 space-y-5">
         @csrf
         @if ($announcement) @method('PUT') @endif
 
@@ -65,10 +65,10 @@
             <x-ui.textarea id="body" name="body" rows="8" required>{{ old('body', $announcement?->body) }}</x-ui.textarea>
         </div>
 
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-border">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-slate-300">
             <label class="inline-flex items-center gap-2 text-xs font-semibold text-foreground">
                 <input type="hidden" name="is_pinned" value="0">
-                <input type="checkbox" name="is_pinned" value="1" @checked(old('is_pinned', $announcement?->is_pinned)) class="rounded border-border text-primary">
+                <input type="checkbox" name="is_pinned" value="1" @checked(old('is_pinned', $announcement?->is_pinned)) class="rounded border-slate-300 text-primary">
                 <span>Sematkan sebagai pengumuman penting (Pinned)</span>
             </label>
 

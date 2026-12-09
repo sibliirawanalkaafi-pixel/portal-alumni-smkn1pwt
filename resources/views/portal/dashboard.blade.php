@@ -1,6 +1,6 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Portal Siswa & Alumni — SMK Negeri 1 Nusantara')
+@section('title', 'Portal Siswa & Alumni â€” SMK Negeri 1 Purwokerto')
 
 @section('meta')
     <meta name="robots" content="noindex, nofollow">
@@ -38,14 +38,14 @@
                 <div>
                     <div class="flex flex-wrap items-center gap-2">
                         <x-ui.badge variant="accent">Portal {{ $profile->lifecycle_status->label() }}</x-ui.badge>
-                        <span class="text-xs text-[#78716c]">{{ $profile->major->name }} ({{ $profile->cohort_year }})</span>
+                        <span class="text-xs text-[#64748b]">{{ $profile->major->name }} ({{ $profile->cohort_year }})</span>
                     </div>
-                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#1c1b18] mt-2">
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#0f172a] mt-2">
                         Halo, {{ $user->name }}
                     </h1>
-                    <p class="text-xs text-[#78716c] mt-1">
-                        Tingkat: <strong class="text-[#1c1b18]">{{ $profile->current_grade }}</strong>
-                        &middot; Karir: <strong class="text-[#1c1b18]">{{ $profile->career_status->label() }}</strong>
+                    <p class="text-xs text-[#64748b] mt-1">
+                        Tingkat: <strong class="text-[#0f172a]">{{ $profile->current_grade }}</strong>
+                        &middot; Karir: <strong class="text-[#0f172a]">{{ $profile->career_status->label() }}</strong>
                     </p>
                 </div>
 
@@ -58,14 +58,14 @@
             </div>
 
             {{-- Inline Progres Gate SEO --}}
-            <div class="rounded-2xl bg-[#f4f1ea] border border-[#e7e2d8] p-4 space-y-2.5">
+            <div class="rounded-none bg-[#fafbfc] border border-slate-300 p-4 space-y-2.5">
                 <div class="flex items-center justify-between text-xs">
-                    <span class="font-bold text-[#1c1b18]">Progres Publikasi SEO &amp; UU PDP</span>
-                    <span class="font-bold text-[#1c1b18] tabular-nums">{{ $completedSeoCount }}/5 Syarat ({{ $seoPercent }}%)</span>
+                    <span class="font-bold text-[#0f172a]">Progres Publikasi SEO &amp; UU PDP</span>
+                    <span class="font-bold text-[#0f172a] tabular-nums">{{ $completedSeoCount }}/5 Syarat ({{ $seoPercent }}%)</span>
                 </div>
                 <div class="grid grid-cols-5 gap-1.5">
                     @foreach ($seoSteps as $step)
-                        <div class="h-2 rounded-full {{ $step['ok'] ? 'bg-[#1c1b18]' : 'bg-[#e7e2d8]' }}"></div>
+                        <div class="h-2 rounded-full {{ $step['ok'] ? 'bg-[#0f172a]' : 'bg-slate-200' }}"></div>
                     @endforeach
                 </div>
             </div>
@@ -73,22 +73,22 @@
             {{-- 2 Quick Tiles --}}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <a href="{{ route('portal.profile.edit') }}"
-                    class="rounded-2xl bg-[#faf9f6] border border-[#e7e2d8] hover:border-[#1c1b18] p-4 flex items-center justify-between gap-3 transition">
+                    class="rounded-none bg-[#faf9f6] border border-slate-300 hover:border-[#0f172a] p-4 flex items-center justify-between gap-3 transition">
                     <div>
-                        <p class="text-xs font-bold text-[#1c1b18]">Edit Profil &amp; Privasi</p>
-                        <p class="text-[11px] text-[#78716c] mt-0.5">Atur bio, status karir &amp; izin UU PDP</p>
+                        <p class="text-xs font-bold text-[#0f172a]">Edit Profil &amp; Privasi</p>
+                        <p class="text-[11px] text-[#64748b] mt-0.5">Atur bio, status karir &amp; izin UU PDP</p>
                     </div>
-                    <span class="h-8 w-8 rounded-full bg-[#1c1b18] text-white flex items-center justify-center shrink-0">
+                    <span class="h-8 w-8 rounded-full bg-[#0f172a] text-white flex items-center justify-center shrink-0">
                         <i data-lucide="settings" class="h-3.5 w-3.5"></i>
                     </span>
                 </a>
                 <a href="{{ route('portal.portfolios.create') }}"
-                    class="rounded-2xl bg-[#faf9f6] border border-[#e7e2d8] hover:border-[#1c1b18] p-4 flex items-center justify-between gap-3 transition">
+                    class="rounded-none bg-[#faf9f6] border border-slate-300 hover:border-[#0f172a] p-4 flex items-center justify-between gap-3 transition">
                     <div>
-                        <p class="text-xs font-bold text-[#1c1b18]">Tambah Karya Baru</p>
-                        <p class="text-[11px] text-[#78716c] mt-0.5">Catat proyek, PKL, UKK atau karya mandiri</p>
+                        <p class="text-xs font-bold text-[#0f172a]">Tambah Karya Baru</p>
+                        <p class="text-[11px] text-[#64748b] mt-0.5">Catat proyek, PKL, UKK atau karya mandiri</p>
                     </div>
-                    <span class="h-8 w-8 rounded-full bg-[#f5c438] text-[#1c1b18] flex items-center justify-center shrink-0">
+                    <span class="h-8 w-8 rounded-full bg-[#0084f4] text-[#0f172a] flex items-center justify-center shrink-0">
                         <i data-lucide="plus" class="h-4 w-4"></i>
                     </span>
                 </a>
@@ -107,22 +107,22 @@
             <div class="space-y-3">
                 <div class="flex items-center justify-between">
                     <x-ui.badge variant="secondary">Status Kelulusan &amp; SKL</x-ui.badge>
-                    <i data-lucide="file-check-2" class="h-4 w-4 text-[#78716c]"></i>
+                    <i data-lucide="file-check-2" class="h-4 w-4 text-[#64748b]"></i>
                 </div>
 
                 @if ($graduationSummary['is_published'])
-                    <h2 class="text-xl font-bold text-[#1c1b18] leading-snug">
+                    <h2 class="text-xl font-bold text-[#0f172a] leading-snug">
                         Pengumuman Kelulusan {{ $graduationSummary['graduation_year'] }} Telah Dibuka
                     </h2>
-                    <p class="text-xs text-[#78716c] leading-relaxed">
-                        Status resmi Anda tercatat sebagai <strong class="text-[#1c1b18]">{{ $graduationSummary['status_label'] }}</strong>.
+                    <p class="text-xs text-[#64748b] leading-relaxed">
+                        Status resmi Anda tercatat sebagai <strong class="text-[#0f172a]">{{ $graduationSummary['status_label'] }}</strong>.
                         @if ($graduationSummary['can_download_skl'])
                             Anda dapat mengunduh SKL PDF ber-QR resmi melalui gerbang verifikasi NISN &amp; PIN.
                         @endif
                     </p>
                 @else
-                    <h2 class="text-xl font-bold text-[#1c1b18] leading-snug">Pengumuman Kelulusan Belum Dibuka</h2>
-                    <p class="text-xs text-[#78716c] leading-relaxed">
+                    <h2 class="text-xl font-bold text-[#0f172a] leading-snug">Pengumuman Kelulusan Belum Dibuka</h2>
+                    <p class="text-xs text-[#64748b] leading-relaxed">
                         @if ($graduationSummary['has_record'] && $graduationSummary['published_at'])
                             Data kelulusan telah dijadwalkan untuk rilis pada {{ $graduationSummary['published_at']->format('d M Y, H:i') }} WIB. Silakan pantau pengumuman resmi Tata Usaha.
                         @else
@@ -132,7 +132,7 @@
                 @endif
             </div>
 
-            <div class="pt-3 border-t border-[#e7e2d8] flex items-center justify-between gap-3">
+            <div class="pt-3 border-t border-slate-300 flex items-center justify-between gap-3">
                 @if ($graduationSummary['is_published'])
                     <x-ui.button :href="route('cek-kelulusan.show')" variant="primary" size="md" data-motion-press>
                         <i data-lucide="file-check-2" class="h-3.5 w-3.5"></i>
@@ -143,38 +143,38 @@
                         Menunggu Jadwal Rilis TU
                     </x-ui.badge>
                 @endif
-                <span class="text-[11px] text-[#78716c]">Gate NISN &amp; PIN</span>
+                <span class="text-[11px] text-[#64748b]">Gate NISN &amp; PIN</span>
             </div>
         </x-ui.card>
 
         {{-- 3 Col Stacked Metric Tiles --}}
         <div class="lg:col-span-3 flex flex-col gap-3">
-            <div class="flex-1 rounded-2xl bg-white border border-[#e7e2d8] p-4 flex items-center justify-between gap-3">
+            <div class="flex-1 rounded-none bg-white border border-slate-300 p-4 flex items-center justify-between gap-3">
                 <div>
-                    <p class="text-[11px] font-medium text-[#78716c]">Karya Disetujui</p>
-                    <p class="text-2xl font-bold text-[#1c1b18] tabular-nums mt-0.5">{{ $workStats['approved'] }}</p>
+                    <p class="text-[11px] font-medium text-[#64748b]">Karya Disetujui</p>
+                    <p class="text-2xl font-bold text-[#0f172a] tabular-nums mt-0.5">{{ $workStats['approved'] }}</p>
                 </div>
-                <span class="h-10 w-10 rounded-full bg-[#1c1b18] text-white flex items-center justify-center shrink-0">
+                <span class="h-10 w-10 rounded-full bg-[#0f172a] text-white flex items-center justify-center shrink-0">
                     <i data-lucide="check" class="h-4 w-4"></i>
                 </span>
             </div>
 
-            <div class="flex-1 rounded-2xl bg-white border border-[#e7e2d8] p-4 flex items-center justify-between gap-3">
+            <div class="flex-1 rounded-none bg-white border border-slate-300 p-4 flex items-center justify-between gap-3">
                 <div>
-                    <p class="text-[11px] font-medium text-[#78716c]">Menunggu / Revisi</p>
-                    <p class="text-2xl font-bold text-[#1c1b18] tabular-nums mt-0.5">{{ $workStats['submitted'] + $workStats['revision_needed'] }}</p>
+                    <p class="text-[11px] font-medium text-[#64748b]">Menunggu / Revisi</p>
+                    <p class="text-2xl font-bold text-[#0f172a] tabular-nums mt-0.5">{{ $workStats['submitted'] + $workStats['revision_needed'] }}</p>
                 </div>
-                <span class="h-10 w-10 rounded-full bg-[#f4f1ea] text-[#1c1b18] flex items-center justify-center shrink-0">
+                <span class="h-10 w-10 rounded-full bg-[#fafbfc] text-[#0f172a] flex items-center justify-center shrink-0">
                     <i data-lucide="book-open" class="h-4 w-4"></i>
                 </span>
             </div>
 
-            <div class="flex-1 rounded-2xl bg-white border border-[#e7e2d8] p-4 flex items-center justify-between gap-3">
+            <div class="flex-1 rounded-none bg-white border border-slate-300 p-4 flex items-center justify-between gap-3">
                 <div>
-                    <p class="text-[11px] font-medium text-[#78716c]">Sertifikat Terverifikasi</p>
-                    <p class="text-2xl font-bold text-[#1c1b18] tabular-nums mt-0.5">{{ $certStats['verified'] }}</p>
+                    <p class="text-[11px] font-medium text-[#64748b]">Sertifikat Terverifikasi</p>
+                    <p class="text-2xl font-bold text-[#0f172a] tabular-nums mt-0.5">{{ $certStats['verified'] }}</p>
                 </div>
-                <span class="h-10 w-10 rounded-full bg-[#f4f1ea] text-[#1c1b18] flex items-center justify-center shrink-0">
+                <span class="h-10 w-10 rounded-full bg-[#fafbfc] text-[#0f172a] flex items-center justify-center shrink-0">
                     <i data-lucide="award" class="h-4 w-4"></i>
                 </span>
             </div>
@@ -183,15 +183,15 @@
         {{-- 4 Col Tasks Board: Kelengkapan Publikasi --}}
         <x-ui.card variant="default" padding="md" class="lg:col-span-4 space-y-3">
             <div class="flex items-center justify-between">
-                <h2 class="text-sm font-bold text-[#1c1b18]">Kelengkapan Publikasi</h2>
+                <h2 class="text-sm font-bold text-[#0f172a]">Kelengkapan Publikasi</h2>
                 <x-ui.badge variant="{{ $profile->seo_indexable ? 'accent' : 'secondary' }}">
                     {{ $profile->seo_indexable ? 'SEO Ready' : "{$completedSeoCount}/5" }}
                 </x-ui.badge>
             </div>
             <div class="space-y-2">
                 @foreach ($seoSteps as $step)
-                    <div class="rounded-xl bg-[#f4f1ea] px-3 py-2 flex items-center justify-between gap-2 text-xs">
-                        <span class="text-[#1c1b18] {{ $step['ok'] ? 'font-semibold' : '' }}">{{ $step['label'] }}</span>
+                    <div class="rounded-none bg-[#fafbfc] px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                        <span class="text-[#0f172a] {{ $step['ok'] ? 'font-semibold' : '' }}">{{ $step['label'] }}</span>
                         <x-ui.badge :variant="$step['ok'] ? 'accent' : 'outline'">
                             {{ $step['ok'] ? 'Selesai' : 'Belum' }}
                         </x-ui.badge>
@@ -205,51 +205,51 @@
     <div data-motion-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <x-ui.card variant="default" padding="md" class="lg:col-span-7 space-y-4">
             <div class="flex items-center justify-between">
-                <h2 class="text-base font-bold text-[#1c1b18]">Karya Terbaru Anda</h2>
-                <a href="{{ route('portal.portfolios.index') }}" class="text-xs font-semibold text-[#1c1b18] hover:underline">Kelola semua</a>
+                <h2 class="text-base font-bold text-[#0f172a]">Karya Terbaru Anda</h2>
+                <a href="{{ route('portal.portfolios.index') }}" class="text-xs font-semibold text-[#0f172a] hover:underline">Kelola semua</a>
             </div>
             <div class="space-y-3">
                 @forelse ($recentWorks as $work)
-                    <div class="rounded-2xl bg-[#faf9f6] border border-[#e7e2d8] p-4 space-y-2">
+                    <div class="rounded-none bg-[#faf9f6] border border-slate-300 p-4 space-y-2">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <p class="text-sm font-bold text-[#1c1b18]">{{ $work->title }}</p>
+                            <p class="text-sm font-bold text-[#0f172a]">{{ $work->title }}</p>
                             @if ($work->approval_status->value === 'approved')
-                                <span class="px-2.5 py-0.5 rounded-full bg-[#1c1b18] text-white text-[11px] font-semibold">100% Disetujui</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-[#0f172a] text-white text-[11px] font-semibold">100% Disetujui</span>
                             @else
                                 <x-ui.badge variant="accent">{{ $work->approval_status->label() }}</x-ui.badge>
                             @endif
                         </div>
-                        <p class="text-xs text-[#78716c]">{{ $work->category->label() }} &middot; {{ $work->combinedNarrativeWordCount() }} kata</p>
+                        <p class="text-xs text-[#64748b]">{{ $work->category->label() }} &middot; {{ $work->combinedNarrativeWordCount() }} kata</p>
                         @if ($work->teacher_endorsement_note)
-                            <p class="text-xs text-[#1c1b18] bg-[#f4f1ea] rounded-xl px-3 py-2">
+                            <p class="text-xs text-[#0f172a] bg-[#fafbfc] rounded-none px-3 py-2">
                                 <strong>Catatan Guru:</strong> {{ $work->teacher_endorsement_note }}
                             </p>
                         @endif
                     </div>
                 @empty
-                    <p class="text-sm text-[#78716c]">Belum ada karya di logbook Anda. Mulai catat proyek atau PKL Anda.</p>
+                    <p class="text-sm text-[#64748b]">Belum ada karya di logbook Anda. Mulai catat proyek atau PKL Anda.</p>
                 @endforelse
             </div>
         </x-ui.card>
 
         <x-ui.card variant="default" padding="md" class="lg:col-span-5 space-y-4">
             <div class="flex items-center justify-between">
-                <h2 class="text-base font-bold text-[#1c1b18]">Pengumuman Sekolah</h2>
-                <a href="{{ route('public.pengumuman.index') }}" class="text-xs font-semibold text-[#1c1b18] hover:underline">Arsip</a>
+                <h2 class="text-base font-bold text-[#0f172a]">Pengumuman Sekolah</h2>
+                <a href="{{ route('public.pengumuman.index') }}" class="text-xs font-semibold text-[#0f172a] hover:underline">Arsip</a>
             </div>
             <div class="space-y-3">
                 @forelse ($announcements as $item)
                     <a href="{{ route('public.pengumuman.show', $item->slug) }}"
-                        class="block rounded-2xl bg-[#faf9f6] border border-[#e7e2d8] hover:border-[#1c1b18] p-4 space-y-1 transition">
+                        class="block rounded-none bg-[#faf9f6] border border-slate-300 hover:border-[#0f172a] p-4 space-y-1 transition">
                         <div class="flex items-center gap-2 text-[11px] font-semibold">
                             <x-ui.badge variant="secondary">{{ $item->category->label() }}</x-ui.badge>
-                            <span class="text-[#78716c] font-normal">{{ $item->published_at?->format('d M Y') }}</span>
+                            <span class="text-[#64748b] font-normal">{{ $item->published_at?->format('d M Y') }}</span>
                         </div>
-                        <p class="text-xs font-bold text-[#1c1b18]">{{ $item->title }}</p>
-                        <p class="text-[11px] text-[#78716c] line-clamp-2">{{ $item->summary }}</p>
+                        <p class="text-xs font-bold text-[#0f172a]">{{ $item->title }}</p>
+                        <p class="text-[11px] text-[#64748b] line-clamp-2">{{ $item->summary }}</p>
                     </a>
                 @empty
-                    <p class="text-sm text-[#78716c]">Belum ada pengumuman sekolah.</p>
+                    <p class="text-sm text-[#64748b]">Belum ada pengumuman sekolah.</p>
                 @endforelse
             </div>
         </x-ui.card>

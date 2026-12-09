@@ -19,7 +19,7 @@
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <form method="POST" action="{{ route('admin.majors.store') }}" class="lg:col-span-4 bg-card rounded-2xl border border-border p-6 space-y-4">
+        <form method="POST" action="{{ route('admin.majors.store') }}" class="lg:col-span-4 bg-white rounded-none border border-slate-300 p-6 space-y-4">
             @csrf
             <h2 class="text-base font-bold text-foreground">Tambah Jurusan Baru</h2>
             <div>
@@ -46,10 +46,10 @@
 
         <div class="lg:col-span-8 space-y-4">
             @foreach ($majors as $major)
-                <form method="POST" action="{{ route('admin.majors.update', $major) }}" class="bg-card rounded-2xl border border-border p-5 space-y-4">
+                <form method="POST" action="{{ route('admin.majors.update', $major) }}" class="bg-white rounded-none border border-slate-300 p-5 space-y-4">
                     @csrf
                     @method('PUT')
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
                         <div class="flex items-center gap-2">
                             <x-ui.badge variant="accent" class="font-bold">{{ $major->code }}</x-ui.badge>
                             <span class="text-sm font-bold text-foreground">{{ $major->name }}</span>

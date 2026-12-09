@@ -81,7 +81,13 @@ body.dashboard-quest {
 }
 
 html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+    display: none;
 }
 
 [x-cloak] {
@@ -107,11 +113,23 @@ html {
 .hero-sky-backdrop {
     background-color: #0267c1;
     background-image:
-        linear-gradient(180deg, rgba(2, 103, 193, 0.34) 0%, rgba(0, 132, 244, 0.14) 48%, rgba(255, 255, 255, 0) 76%),
+        radial-gradient(ellipse 75% 55% at 50% 0%, rgba(125, 211, 252, 0.34) 0%, rgba(14, 165, 233, 0.12) 45%, rgba(2, 103, 193, 0) 75%),
+        radial-gradient(circle at 12% 85%, rgba(3, 105, 161, 0.45) 0%, rgba(2, 103, 193, 0) 50%),
+        radial-gradient(circle at 88% 85%, rgba(3, 105, 161, 0.45) 0%, rgba(2, 103, 193, 0) 50%),
+        linear-gradient(180deg, rgba(2, 103, 193, 0.25) 0%, rgba(0, 132, 244, 0.08) 52%, rgba(255, 255, 255, 0) 80%),
         url('/images/hero-sky-clouds.webp');
     background-size: cover;
-    background-position: center bottom;
+    background-position: center 75%;
     background-repeat: no-repeat;
+}
+
+.hero-subtle-grid {
+    background-size: 48px 48px;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    mask-image: radial-gradient(ellipse 70% 55% at 50% 35%, #000 20%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 35%, #000 20%, transparent 100%);
 }
 
 @keyframes laserFlow {
@@ -128,7 +146,57 @@ html {
     animation: laserFlow 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: pageFadeOut 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+::view-transition-new(root) {
+    animation: pageFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pageFadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    background-size: 15px 15px;
+    padding-right: 2.5rem;
+    cursor: pointer;
+}
+
 [data-motion-tilt] {
     transform-style: preserve-3d;
     will-change: transform;
+}
+
+[data-motion-reveal],
+[data-motion-item] {
+    will-change: transform, opacity;
 }

@@ -5,7 +5,12 @@
     <title>SKL Digital - {{ $student->name }}</title>
     <style>
         body { font-family: DejaVu Sans, sans-serif; font-size: 12px; color: #111827; line-height: 1.5; margin: 28px; }
-        .header { text-align: center; border-bottom: 3px double #111827; padding-bottom: 10px; margin-bottom: 20px; }
+        .header { border-bottom: 3px double #111827; padding-bottom: 10px; margin-bottom: 20px; }
+        .header-table { width: 100%; border-collapse: collapse; }
+        .header-table td { vertical-align: middle; }
+        .header-logo-left { width: 90px; text-align: left; }
+        .header-logo-right { width: 90px; text-align: right; }
+        .header-center { text-align: center; padding: 0 8px; }
         .header h1 { font-size: 16px; margin: 0; text-transform: uppercase; }
         .header p { margin: 2px 0; font-size: 11px; color: #374151; }
         .title { text-align: center; margin: 18px 0; }
@@ -22,10 +27,33 @@
     </style>
 </head>
 <body>
+@php
+    $siteSettings = \App\Models\SchoolSetting::allMap();
+    $schoolLogoPath = public_path('images/logo-smkn1-purwokerto-kop.png');
+    $jatengLogoPath = public_path('images/logo-jateng.png');
+    $schoolLogoBase64 = file_exists($schoolLogoPath) ? 'data:image/png;base64,'.base64_encode(file_get_contents($schoolLogoPath)) : null;
+    $jatengLogoBase64 = file_exists($jatengLogoPath) ? 'data:image/png;base64,'.base64_encode(file_get_contents($jatengLogoPath)) : null;
+@endphp
     <div class="header">
-        <h1>SMK Negeri 1 Nusantara</h1>
-        <p>Bidang Keahlian Teknologi, Bisnis &amp; Desain Komunikasi Visual</p>
-        <p>Surat Keterangan Lulus Resmi &mdash; Terverifikasi QR Digital</p>
+        <table class="header-table">
+            <tr>
+                <td class="header-logo-left">
+                    @if ($schoolLogoBase64)
+                        <img src="{{ $schoolLogoBase64 }}" height="76" style="width: auto; height: 76px;" alt="Logo {{ $siteSettings['school_name'] }}">
+                    @endif
+                </td>
+                <td class="header-center">
+                    <h1>{{ $siteSettings['school_name'] }}</h1>
+                    <p>{{ $siteSettings['school_tagline'] }}</p>
+                    <p>Surat Keterangan Lulus Resmi &mdash; Terverifikasi QR Digital</p>
+                </td>
+                <td class="header-logo-right">
+                    @if ($jatengLogoBase64)
+                        <img src="{{ $jatengLogoBase64 }}" height="84" style="width: auto; height: 84px;" alt="Lambang Provinsi Jawa Tengah">
+                    @endif
+                </td>
+            </tr>
+        </table>
     </div>
 
     <div class="title">
@@ -33,7 +61,7 @@
         <p>Nomor: {{ $record->skl_number ?? 'SKL/'.$record->graduation_year.'/'.$record->id }}</p>
     </div>
 
-    <p>Kepala SMK Negeri 1 Nusantara menerangkan bahwa peserta didik berikut:</p>
+    <p>Kepala SMK Negeri 1 Purwokerto menerangkan bahwa peserta didik berikut:</p>
 
     <table class="info">
         <tr><td width="32%">Nama Lengkap</td><td width="3%">:</td><td><strong>{{ $student->name }}</strong></td></tr>
@@ -70,7 +98,7 @@
                 @else
                     <br><br>
                 @endif
-                <p><strong>Drs. Ahmad Supriyadi, M.Pd.</strong></p>
+                <p><strong>{{ $siteSettings['principal_name'] }}</strong></p>
             </td>
         </tr>
     </table>

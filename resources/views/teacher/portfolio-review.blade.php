@@ -39,7 +39,7 @@
         </div>
     </x-ui.card>
 
-    <form method="POST" action="{{ route('teacher.portfolios.decide', $portfolio) }}" class="bg-card rounded-2xl border border-border p-6 space-y-4">
+    <form method="POST" action="{{ route('teacher.portfolios.decide', $portfolio) }}" class="bg-card rounded-none border border-border p-6 space-y-4">
         @csrf
         <div>
             <x-ui.label>Catatan Endorsement Guru Produktif</x-ui.label>

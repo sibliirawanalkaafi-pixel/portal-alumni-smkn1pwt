@@ -4,6 +4,10 @@ use App\Http\Controllers\Admin\AdminAnnouncementController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminGraduationController;
 use App\Http\Controllers\Admin\AdminMajorController;
+use App\Http\Controllers\Admin\AdminPasswordResetController;
+use App\Http\Controllers\Admin\AdminPortfolioModerationController;
+use App\Http\Controllers\Admin\AdminReportController;
+use App\Http\Controllers\Admin\AdminSettingController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Portal\BindPersonalEmailController;
@@ -25,6 +29,8 @@ Route::get('/alumni', [PublicDirectoryController::class, 'alumniIndex'])->name('
 Route::get('/alumni/{slug}', [PublicDirectoryController::class, 'alumniShow'])->name('public.alumni.show');
 Route::get('/karya', [PublicDirectoryController::class, 'karyaIndex'])->name('public.karya.index');
 Route::get('/karya/{slug}', [PublicDirectoryController::class, 'portfolioShow'])->name('public.karya.show');
+Route::post('/karya/{slug}/like', [PublicDirectoryController::class, 'togglePortfolioLike'])->middleware('throttle:30,1')->name('public.karya.like');
+Route::post('/karya/{slug}/komentar', [PublicDirectoryController::class, 'storePortfolioComment'])->middleware('throttle:15,1')->name('public.karya.comment');
 Route::get('/pengumuman', [PublicAnnouncementController::class, 'index'])->name('public.pengumuman.index');
 Route::get('/pengumuman/{slug}', [PublicAnnouncementController::class, 'show'])->name('public.pengumuman.show');
 Route::get('/angkatan/{tahun}', [PublicDirectoryController::class, 'cohortHub'])
@@ -32,6 +38,7 @@ Route::get('/angkatan/{tahun}', [PublicDirectoryController::class, 'cohortHub'])
     ->name('public.angkatan.show');
 Route::get('/jurusan/{slug}', [PublicDirectoryController::class, 'majorHub'])->name('public.jurusan.show');
 Route::get('/keahlian/{slug}', [PublicDirectoryController::class, 'skillHub'])->name('public.keahlian.show');
+Route::view('/privasi-ketentuan', 'public.tos')->name('public.tos');
 
 // Crawler Endpoints
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap.index');
@@ -59,6 +66,10 @@ Route::middleware('private.zone')->group(function (): void {
     Route::middleware('guest')->group(function (): void {
         Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
         Route::post('/login', [AuthController::class, 'login'])->name('login.store');
+        Route::get('/lupa-password', [AuthController::class, 'showForgotPassword'])->name('password.request');
+        Route::post('/lupa-password', [AuthController::class, 'storePasswordResetRequest'])
+            ->middleware('throttle:10,1')
+            ->name('password.request.store');
     });
 
     Route::post('/logout', [AuthController::class, 'logout'])
@@ -126,5 +137,28 @@ Route::middleware('private.zone')->group(function (): void {
             Route::get('/pengguna', [AdminUserController::class, 'index'])->name('users.index');
             Route::post('/pengguna', [AdminUserController::class, 'store'])->name('users.store');
             Route::post('/pengguna/{user}/toggle-active', [AdminUserController::class, 'toggleActive'])->name('users.toggle-active');
+
+            Route::get('/karya', [AdminPortfolioModerationController::class, 'index'])->name('portfolios.index');
+            Route::post('/karya/{portfolio}/take-down', [AdminPortfolioModerationController::class, 'takeDown'])->name('portfolios.take-down');
+            Route::post('/karya/{portfolio}/restore', [AdminPortfolioModerationController::class, 'restore'])->name('portfolios.restore');
+            Route::delete('/komentar/{comment}', [AdminPortfolioModerationController::class, 'destroyComment'])->name('comments.destroy');
+
+            Route::get('/reset-password', [AdminPasswordResetController::class, 'index'])->name('password-resets.index');
+            Route::post('/reset-password/{resetRequest}/resolve', [AdminPasswordResetController::class, 'resolve'])->name('password-resets.resolve');
+            Route::post('/reset-password/{resetRequest}/reject', [AdminPasswordResetController::class, 'reject'])->name('password-resets.reject');
+
+            Route::get('/pengaturan-web', [AdminSettingController::class, 'edit'])->name('settings.edit');
+            Route::put('/pengaturan-web', [AdminSettingController::class, 'update'])->name('settings.update');
+
+            Route::get('/laporan', [AdminReportController::class, 'index'])->name('reports.index');
+            Route::get('/laporan/export', [AdminReportController::class, 'exportCsv'])->name('reports.export');
         });
 });
+
+if (app()->isLocal()) {
+    Route::get('/_error-preview/{code}', function (int $code) {
+        abort_unless(in_array($code, [403, 404, 419, 429, 500, 503], true), 404);
+
+        return response()->view("errors.{$code}", [], $code);
+    })->name('dev.error-preview');
+}

@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 
@@ -27,6 +28,7 @@ use Illuminate\Support\Str;
     'demo_url',
     'repo_url',
     'cover_image_path',
+    'keywords',
     'gallery_paths',
     'approval_status',
     'reviewed_by',
@@ -34,6 +36,11 @@ use Illuminate\Support\Str;
     'teacher_endorsement_note',
     'is_locked',
     'is_hidden_by_owner',
+    'taken_down_at',
+    'taken_down_by',
+    'taken_down_reason',
+    'views_count',
+    'likes_count',
 ])]
 class PortfolioItem extends Model
 {
@@ -49,6 +56,7 @@ class PortfolioItem extends Model
             'reviewed_at' => 'datetime',
             'is_locked' => 'boolean',
             'is_hidden_by_owner' => 'boolean',
+            'taken_down_at' => 'datetime',
         ];
     }
 
@@ -65,6 +73,49 @@ class PortfolioItem extends Model
     public function skills(): BelongsToMany
     {
         return $this->belongsToMany(Skill::class, 'portfolio_skill');
+    }
+
+    public function comments(): HasMany
+    {
+        return $this->hasMany(PortfolioComment::class);
+    }
+
+    public function takenDownBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'taken_down_by');
+    }
+
+    public function isTakenDown(): bool
+    {
+        return $this->taken_down_at !== null;
+    }
+
+    public function coverImageUrl(): ?string
+    {
+        if (! $this->cover_image_path) {
+            return null;
+        }
+
+        return str_starts_with($this->cover_image_path, 'images/')
+            ? asset($this->cover_image_path)
+            : asset('storage/'.$this->cover_image_path);
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    public function keywordList(): array
+    {
+        $fromColumn = collect(explode(',', (string) $this->keywords))
+            ->map(fn (string $tag) => trim($tag))
+            ->filter()
+            ->values();
+
+        if ($fromColumn->isNotEmpty()) {
+            return $fromColumn->all();
+        }
+
+        return $this->skills->pluck('name')->values()->all();
     }
 
     public function combinedNarrativeWordCount(): int

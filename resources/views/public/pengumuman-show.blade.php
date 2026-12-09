@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $announcement->title.' — SMK Negeri 1 Nusantara')
+@section('title', $announcement->title.' â€” SMK Negeri 1 Purwokerto')
 
 @section('meta')
     <meta name="robots" content="{{ $robotsContent }}">
@@ -37,11 +37,11 @@
             </p>
         </header>
 
-        <p class="text-sm font-medium text-[#0f172a] bg-[#f2f6fb] rounded-2xl p-4 leading-relaxed">
+        <p class="text-sm font-medium text-[#0f172a] bg-[#f2f6fb] rounded-none p-4 leading-relaxed text-justify">
             {{ $announcement->summary }}
         </p>
 
-        <div class="text-sm text-[#0f172a] leading-relaxed whitespace-pre-line space-y-4">
+        <div class="text-sm text-[#0f172a] leading-relaxed whitespace-pre-line space-y-4 text-justify">
             {{ $announcement->body }}
         </div>
 

@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Models\PortfolioItem;
+use App\Support\PublicPortalCache;
 use App\Support\SitemapCache;
 use Illuminate\Auth\Access\AuthorizationException;
 
@@ -30,10 +31,12 @@ class PortfolioItemObserver
     public function saved(PortfolioItem $item): void
     {
         SitemapCache::invalidate();
+        PublicPortalCache::invalidate();
     }
 
     public function deleted(PortfolioItem $item): void
     {
         SitemapCache::invalidate();
+        PublicPortalCache::invalidate();
     }
 }

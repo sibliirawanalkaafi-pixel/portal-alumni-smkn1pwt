@@ -1,6 +1,6 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Kelola Pengumuman Sekolah — Admin TU')
+@section('title', 'Kelola Pengumuman Sekolah â€” Admin TU')
 
 @section('meta')
     <meta name="robots" content="noindex, nofollow">
