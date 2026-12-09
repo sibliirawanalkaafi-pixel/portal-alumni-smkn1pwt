@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.dashboard')
 
 @section('title', 'Logbook Karya & Proyek')
 
@@ -6,58 +6,74 @@
     <meta name="robots" content="noindex, nofollow">
 @endsection
 
+@section('dashboard_tabs')
+    @include('portal.partials.nav')
+@endsection
+
+@section('dashboard_cta')
+    <x-ui.button :href="route('portal.portfolios.create')" variant="primary" size="md" data-motion-press>
+        <i data-lucide="plus" class="h-3.5 w-3.5"></i>
+        <span>Tambah Karya</span>
+    </x-ui.button>
+@endsection
+
 @section('content')
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-    <div class="flex items-center justify-between">
-        <div>
-            <h1 class="text-2xl font-bold text-slate-900">Logbook Karya &amp; Proyek</h1>
-            <p class="text-sm text-slate-600">Bangun portofolio proyek sekolah, PKL, UKK, hingga karya mandiri alumni.</p>
-        </div>
-        <a href="{{ route('portal.portfolios.create') }}" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">+ Tambah Karya</a>
+<div class="space-y-6">
+    <div>
+        <x-ui.badge variant="accent">Portofolio Siswa &amp; Alumni</x-ui.badge>
+        <h1 class="text-2xl font-bold text-foreground mt-1.5">Logbook Karya &amp; Proyek</h1>
+        <p class="text-xs text-muted-foreground mt-0.5">Bangun portofolio proyek sekolah, PKL, UKK, hingga karya mandiri alumni.</p>
     </div>
 
     <div class="space-y-4">
         @forelse ($items as $item)
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div class="space-y-1">
+            <x-ui.card variant="default" padding="md" class="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div class="space-y-1.5">
                     <div class="flex flex-wrap items-center gap-2">
-                        <h2 class="font-bold text-slate-900">{{ $item->title }}</h2>
-                        <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">{{ $item->category->label() }}</span>
-                        <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700">{{ $item->approval_status->label() }}</span>
+                        <h2 class="font-bold text-foreground">{{ $item->title }}</h2>
+                        <x-ui.badge variant="outline">{{ $item->category->label() }}</x-ui.badge>
+                        <x-ui.badge :variant="$item->approval_status->value === 'approved' ? 'ink' : 'accent'">
+                            {{ $item->approval_status->label() }}
+                        </x-ui.badge>
                         @if ($item->is_locked)
-                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Terkunci Sekolah</span>
+                            <x-ui.badge variant="secondary">Terkunci Sekolah</x-ui.badge>
                         @endif
                         @if ($item->is_hidden_by_owner)
-                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-700">Disembunyikan</span>
+                            <x-ui.badge variant="destructive">Disembunyikan</x-ui.badge>
                         @endif
                     </div>
-                    <p class="text-xs text-slate-500">Total narasi: {{ $item->combinedNarrativeWordCount() }} kata &bull; Sumber: {{ $item->source_type->value }}</p>
+                    <p class="text-xs text-muted-foreground">Total narasi: {{ $item->combinedNarrativeWordCount() }} kata &middot; Sumber: {{ $item->source_type->value }}</p>
                     @if ($item->teacher_endorsement_note)
-                        <p class="text-xs text-emerald-700 bg-emerald-50 rounded px-2.5 py-1 inline-block">Catatan Guru: {{ $item->teacher_endorsement_note }}</p>
+                        <x-ui.alert variant="info" class="text-xs px-3 py-1.5 inline-block">
+                            <strong>Catatan Guru:</strong> {{ $item->teacher_endorsement_note }}
+                        </x-ui.alert>
                     @endif
                 </div>
                 <div class="flex flex-wrap items-center gap-2 text-xs">
                     @if (! $item->is_locked)
-                        <a href="{{ route('portal.portfolios.edit', $item) }}" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold text-slate-800">Edit</a>
+                        <x-ui.button :href="route('portal.portfolios.edit', $item)" variant="outline" size="sm">
+                            <i data-lucide="pencil" class="h-3 w-3"></i>
+                            <span>Edit</span>
+                        </x-ui.button>
                         @if (in_array($item->approval_status->value, ['draft', 'revision_needed']))
                             <form method="POST" action="{{ route('portal.portfolios.submit', $item) }}">
                                 @csrf
-                                <button type="submit" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold cursor-pointer">Ajukan Review</button>
+                                <x-ui.button type="submit" variant="primary" size="sm">Ajukan Review</x-ui.button>
                             </form>
                         @endif
                     @endif
                     <form method="POST" action="{{ route('portal.portfolios.toggle-hidden', $item) }}">
                         @csrf
-                        <button type="submit" class="px-3 py-1.5 rounded-lg border border-slate-300 font-semibold text-slate-700 cursor-pointer">
+                        <x-ui.button type="submit" variant="outline" size="sm">
                             {{ $item->is_hidden_by_owner ? 'Tampilkan' : 'Sembunyikan' }}
-                        </button>
+                        </x-ui.button>
                     </form>
                 </div>
-            </div>
+            </x-ui.card>
         @empty
-            <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+            <x-ui.card variant="default" padding="lg" class="text-center text-sm text-muted-foreground">
                 Belum ada karya di logbook Anda.
-            </div>
+            </x-ui.card>
         @endforelse
     </div>
 </div>

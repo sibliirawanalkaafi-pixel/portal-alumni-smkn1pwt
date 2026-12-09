@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.dashboard')
 
 @section('title', 'Review Karya Siswa')
 
@@ -6,36 +6,56 @@
     <meta name="robots" content="noindex, nofollow">
 @endsection
 
-@section('content')
-<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-    <h1 class="text-2xl font-bold text-slate-900">{{ $portfolio->title }}</h1>
-    <p class="text-sm text-slate-600">Oleh {{ $portfolio->studentProfile->user->name }} ({{ $portfolio->studentProfile->major->name }})</p>
+@section('dashboard_tabs')
+    @include('teacher.partials.nav')
+@endsection
 
-    <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4 text-sm">
-        <div>
-            <h2 class="font-bold text-slate-800">Masalah</h2>
-            <p class="text-slate-700 mt-1">{{ $portfolio->problem_statement }}</p>
-        </div>
-        <div>
-            <h2 class="font-bold text-slate-800">Proses &amp; Peran</h2>
-            <p class="text-slate-700 mt-1">{{ $portfolio->process_and_role }}</p>
-        </div>
-        <div>
-            <h2 class="font-bold text-slate-800">Hasil</h2>
-            <p class="text-slate-700 mt-1">{{ $portfolio->outcome_summary }}</p>
-        </div>
+@section('dashboard_cta')
+    <x-ui.button :href="route('teacher.dashboard')" variant="outline" size="md">
+        Kembali ke Antrean
+    </x-ui.button>
+@endsection
+
+@section('content')
+<div class="max-w-4xl space-y-6">
+    <div>
+        <x-ui.badge variant="accent">Review Karya Siswa</x-ui.badge>
+        <h1 class="text-2xl font-bold text-foreground mt-1.5">{{ $portfolio->title }}</h1>
+        <p class="text-xs text-muted-foreground mt-0.5">Oleh {{ $portfolio->studentProfile->user->name }} ({{ $portfolio->studentProfile->major->name }})</p>
     </div>
 
-    <form method="POST" action="{{ route('teacher.portfolios.decide', $portfolio) }}" class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+    <x-ui.card variant="default" padding="md" class="space-y-4 text-sm">
+        <div>
+            <h2 class="font-bold text-foreground">Masalah</h2>
+            <p class="text-muted-foreground mt-1 leading-relaxed">{{ $portfolio->problem_statement }}</p>
+        </div>
+        <div>
+            <h2 class="font-bold text-foreground">Proses &amp; Peran</h2>
+            <p class="text-muted-foreground mt-1 leading-relaxed">{{ $portfolio->process_and_role }}</p>
+        </div>
+        <div>
+            <h2 class="font-bold text-foreground">Hasil</h2>
+            <p class="text-muted-foreground mt-1 leading-relaxed">{{ $portfolio->outcome_summary }}</p>
+        </div>
+    </x-ui.card>
+
+    <form method="POST" action="{{ route('teacher.portfolios.decide', $portfolio) }}" class="bg-card rounded-2xl border border-border p-6 space-y-4">
         @csrf
         <div>
-            <label class="block text-sm font-medium text-slate-700 mb-1">Catatan Endorsement Guru Produktif</label>
-            <textarea name="teacher_endorsement_note" rows="3" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm">{{ old('teacher_endorsement_note', $portfolio->teacher_endorsement_note) }}</textarea>
+            <x-ui.label>Catatan Endorsement Guru Produktif</x-ui.label>
+            <x-ui.textarea name="teacher_endorsement_note" rows="3">{{ old('teacher_endorsement_note', $portfolio->teacher_endorsement_note) }}</x-ui.textarea>
         </div>
         <div class="flex flex-wrap gap-2">
-            <button type="submit" name="decision" value="approved" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-semibold cursor-pointer">Setujui (Approve)</button>
-            <button type="submit" name="decision" value="revision_needed" class="px-4 py-2 rounded-lg bg-amber-500 text-white text-sm font-semibold cursor-pointer">Minta Revisi</button>
-            <button type="submit" name="decision" value="rejected" class="px-4 py-2 rounded-lg bg-rose-600 text-white text-sm font-semibold cursor-pointer">Tolak</button>
+            <x-ui.button type="submit" name="decision" value="approved" variant="primary" size="md" data-motion-press>
+                <i data-lucide="check" class="h-3.5 w-3.5"></i>
+                <span>Setujui (Approve)</span>
+            </x-ui.button>
+            <x-ui.button type="submit" name="decision" value="revision_needed" variant="outline" size="md">
+                Minta Revisi
+            </x-ui.button>
+            <x-ui.button type="submit" name="decision" value="rejected" variant="destructive" size="md">
+                Tolak
+            </x-ui.button>
         </div>
     </form>
 </div>

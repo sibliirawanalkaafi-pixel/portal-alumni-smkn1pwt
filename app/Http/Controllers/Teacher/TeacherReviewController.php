@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\Certificate;
 use App\Models\PortfolioItem;
+use App\Models\SchoolAnnouncement;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -24,14 +25,60 @@ class TeacherReviewController extends Controller
         $teacher = $request->user();
         $majorIds = $teacher->assignedMajors()->pluck('majors.id');
 
-        $portfolios = PortfolioItem::with(['studentProfile.user', 'studentProfile.major', 'skills'])
-            ->whereHas('studentProfile', fn ($q) => $q->whereIn('major_id', $majorIds))
+        $portfolioCounts = PortfolioItem::whereHas('studentProfile', fn ($q) => $q->whereIn('major_id', $majorIds))
+            ->selectRaw('approval_status, COUNT(*) as total')
+            ->groupBy('approval_status')
+            ->pluck('total', 'approval_status');
+
+        $pendingCertificatesCount = Certificate::whereHas('studentProfile', fn ($q) => $q->whereIn('major_id', $majorIds))
+            ->where('verification_status', VerificationStatus::Pending->value)
+            ->count();
+
+        $metrics = [
+            'pending_portfolios' => (int) ($portfolioCounts[ApprovalStatus::Submitted->value] ?? 0),
+            'revision_portfolios' => (int) ($portfolioCounts[ApprovalStatus::RevisionNeeded->value] ?? 0),
+            'approved_portfolios' => (int) ($portfolioCounts[ApprovalStatus::Approved->value] ?? 0),
+            'pending_certificates' => $pendingCertificatesCount,
+        ];
+
+        $statusFilter = $request->string('status')->trim()->value();
+        $search = $request->string('q')->trim()->value();
+
+        $portfolioQuery = PortfolioItem::with(['studentProfile.user', 'studentProfile.major', 'skills'])
+            ->whereHas('studentProfile', fn ($q) => $q->whereIn('major_id', $majorIds));
+
+        if ($statusFilter && ($approvalStatus = ApprovalStatus::tryFrom($statusFilter))) {
+            $portfolioQuery->where('approval_status', $approvalStatus->value);
+        }
+
+        if ($search !== '') {
+            $portfolioQuery->where(function ($q) use ($search): void {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhereHas('studentProfile.user', fn ($uq) => $uq->where('name', 'like', "%{$search}%"));
+            });
+        }
+
+        $portfolios = $portfolioQuery
             ->orderByRaw("CASE WHEN approval_status = 'submitted' THEN 0 ELSE 1 END")
             ->latest('updated_at')
             ->get();
 
-        $certificates = Certificate::with(['studentProfile.user', 'studentProfile.major'])
-            ->whereHas('studentProfile', fn ($q) => $q->whereIn('major_id', $majorIds))
+        $certificateQuery = Certificate::with(['studentProfile.user', 'studentProfile.major'])
+            ->whereHas('studentProfile', fn ($q) => $q->whereIn('major_id', $majorIds));
+
+        if ($statusFilter && ($verificationStatus = VerificationStatus::tryFrom($statusFilter))) {
+            $certificateQuery->where('verification_status', $verificationStatus->value);
+        }
+
+        if ($search !== '') {
+            $certificateQuery->where(function ($q) use ($search): void {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('issuer_name', 'like', "%{$search}%")
+                    ->orWhereHas('studentProfile.user', fn ($uq) => $uq->where('name', 'like', "%{$search}%"));
+            });
+        }
+
+        $certificates = $certificateQuery
             ->orderByRaw("CASE WHEN verification_status = 'pending' THEN 0 ELSE 1 END")
             ->latest('updated_at')
             ->get();
@@ -41,6 +88,8 @@ class TeacherReviewController extends Controller
             'majors' => $teacher->assignedMajors,
             'portfolios' => $portfolios,
             'certificates' => $certificates,
+            'metrics' => $metrics,
+            'announcements' => SchoolAnnouncement::published()->limit(3)->get(),
         ]);
     }
 

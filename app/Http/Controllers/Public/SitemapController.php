@@ -7,6 +7,7 @@ use App\Enums\ProfileVisibility;
 use App\Http\Controllers\Controller;
 use App\Models\Major;
 use App\Models\PortfolioItem;
+use App\Models\SchoolAnnouncement;
 use App\Models\Skill;
 use App\Models\StudentProfile;
 use App\Support\SitemapCache;
@@ -74,6 +75,8 @@ class SitemapController extends Controller
             $urls = [
                 ['loc' => url('/'), 'lastmod' => now()->toDateString(), 'priority' => '1.0'],
                 ['loc' => route('public.alumni.index'), 'lastmod' => now()->toDateString(), 'priority' => '0.9'],
+                ['loc' => route('public.karya.index'), 'lastmod' => now()->toDateString(), 'priority' => '0.8'],
+                ['loc' => route('public.pengumuman.index'), 'lastmod' => now()->toDateString(), 'priority' => '0.8'],
             ];
 
             foreach (Major::all(['slug', 'updated_at']) as $major) {
@@ -140,6 +143,15 @@ class SitemapController extends Controller
                         'priority' => '0.7',
                     ];
                 }
+            }
+
+            $announcements = SchoolAnnouncement::published()->get(['slug', 'updated_at', 'published_at']);
+            foreach ($announcements as $announcement) {
+                $urls[] = [
+                    'loc' => route('public.pengumuman.show', $announcement->slug),
+                    'lastmod' => ($announcement->updated_at ?? $announcement->published_at ?? now())->toDateString(),
+                    'priority' => '0.7',
+                ];
             }
 
             return $urls;

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.dashboard')
 
 @section('title', 'Manajemen Kelulusan & Batch Lock')
 
@@ -6,140 +6,148 @@
     <meta name="robots" content="noindex, nofollow">
 @endsection
 
+@section('dashboard_tabs')
+    @include('admin.partials.nav')
+@endsection
+
+@section('dashboard_cta')
+    <x-ui.button :href="route('admin.dashboard')" variant="outline" size="md">
+        Dashboard TU
+    </x-ui.button>
+@endsection
+
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-    <div class="flex items-center justify-between">
-        <h1 class="text-2xl font-bold text-slate-900">Manajemen Kelulusan &amp; SKL</h1>
-        <a href="{{ route('admin.dashboard') }}" class="text-sm font-medium text-indigo-600 hover:underline">&larr; Dashboard TU</a>
+<div class="space-y-6">
+    <div>
+        <x-ui.badge variant="accent">Administrasi Kelulusan</x-ui.badge>
+        <h1 class="text-2xl font-bold text-foreground mt-1.5">Manajemen Kelulusan &amp; SKL</h1>
     </div>
 
     @if (session('issued_pins'))
-        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 space-y-2">
-            <h2 class="font-bold text-amber-900 text-sm">PIN Akses Baru Dibuat (Catat / Bagikan ke Siswa)</h2>
-            <ul class="text-xs text-amber-800 space-y-1">
+        <x-ui.alert variant="info" class="p-5 space-y-2 bg-card">
+            <h2 class="font-bold text-foreground text-sm">PIN Akses Baru Dibuat (Catat / Bagikan ke Siswa)</h2>
+            <ul class="text-xs text-muted-foreground space-y-1">
                 @foreach (session('issued_pins') as $item)
-                    <li>{{ $item['name'] }} (NISN: {{ $item['nisn'] }}) &mdash; SKL: {{ $item['skl_number'] ?? '-' }} &mdash; PIN: <strong>{{ $item['pin'] ?? '(Sudah ada sebelumnya)' }}</strong></li>
+                    <li>{{ $item['name'] }} (NISN: {{ $item['nisn'] }}) &mdash; SKL: {{ $item['skl_number'] ?? '-' }} &mdash; PIN: <strong class="text-foreground">{{ $item['pin'] ?? '(Sudah ada sebelumnya)' }}</strong></li>
                 @endforeach
             </ul>
-        </div>
+        </x-ui.alert>
     @endif
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <form method="POST" action="{{ route('admin.graduations.store') }}" class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+        <form method="POST" action="{{ route('admin.graduations.store') }}" class="bg-card rounded-2xl border border-border p-6 space-y-4">
             @csrf
-            <h2 class="font-bold text-slate-900">Input / Perbarui Data Kelulusan</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <h2 class="font-bold text-base text-foreground">Input / Perbarui Data Kelulusan</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div class="sm:col-span-2">
-                    <label class="block font-medium text-slate-700 mb-1">Siswa</label>
-                    <select name="student_profile_id" required class="w-full rounded-lg border border-slate-300 px-3 py-2">
+                    <x-ui.label>Siswa</x-ui.label>
+                    <x-ui.select name="student_profile_id" required>
                         @foreach ($eligibleStudents as $studentProfile)
                             <option value="{{ $studentProfile->id }}">
                                 {{ $studentProfile->user->name }} ({{ $studentProfile->user->nisn }}) - {{ $studentProfile->major->code }}
                             </option>
                         @endforeach
-                    </select>
+                    </x-ui.select>
                 </div>
                 <div>
-                    <label class="block font-medium text-slate-700 mb-1">Tahun Lulus</label>
-                    <input type="number" name="graduation_year" value="{{ date('Y') }}" required class="w-full rounded-lg border border-slate-300 px-3 py-2">
+                    <x-ui.label>Tahun Lulus</x-ui.label>
+                    <x-ui.input type="number" name="graduation_year" value="{{ date('Y') }}" required />
                 </div>
                 <div>
-                    <label class="block font-medium text-slate-700 mb-1">Nomor SKL</label>
-                    <input type="text" name="skl_number" placeholder="421.5/001/SMK/2026" class="w-full rounded-lg border border-slate-300 px-3 py-2">
+                    <x-ui.label>Nomor SKL</x-ui.label>
+                    <x-ui.input type="text" name="skl_number" placeholder="421.5/001/SMK/2026" />
                 </div>
                 <div>
-                    <label class="block font-medium text-slate-700 mb-1">Status</label>
-                    <select name="graduation_status" class="w-full rounded-lg border border-slate-300 px-3 py-2">
+                    <x-ui.label>Status</x-ui.label>
+                    <x-ui.select name="graduation_status">
                         @foreach ($statuses as $status)
                             <option value="{{ $status->value }}">{{ $status->label() }}</option>
                         @endforeach
-                    </select>
+                    </x-ui.select>
                 </div>
                 <div>
-                    <label class="block font-medium text-slate-700 mb-1">Predikat</label>
-                    <input type="text" name="predicate" placeholder="Sangat Memuaskan" class="w-full rounded-lg border border-slate-300 px-3 py-2">
+                    <x-ui.label>Predikat</x-ui.label>
+                    <x-ui.input type="text" name="predicate" placeholder="Sangat Memuaskan" />
                 </div>
                 <div>
-                    <label class="block font-medium text-slate-700 mb-1">Jadwal Rilis (published_at)</label>
-                    <input type="datetime-local" name="published_at" class="w-full rounded-lg border border-slate-300 px-3 py-2">
+                    <x-ui.label>Jadwal Rilis (published_at)</x-ui.label>
+                    <x-ui.input type="datetime-local" name="published_at" />
                 </div>
                 <div>
-                    <label class="block font-medium text-slate-700 mb-1">PIN 6-Digit (Opsional)</label>
-                    <input type="text" name="plain_pin" maxlength="6" placeholder="Otomatis jika kosong" class="w-full rounded-lg border border-slate-300 px-3 py-2">
+                    <x-ui.label>PIN 6-Digit (Opsional)</x-ui.label>
+                    <x-ui.input type="text" name="plain_pin" maxlength="6" placeholder="Otomatis jika kosong" />
                 </div>
             </div>
-            <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold cursor-pointer">Simpan Data Kelulusan</button>
+            <x-ui.button type="submit" variant="primary" size="lg" data-motion-press>
+                Simpan Data Kelulusan
+            </x-ui.button>
         </form>
 
         <div class="space-y-6">
-            <form method="POST" action="{{ route('admin.graduations.lock-batch') }}" class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+            <form method="POST" action="{{ route('admin.graduations.lock-batch') }}" class="bg-card rounded-2xl border border-border p-6 space-y-4">
                 @csrf
-                <h2 class="font-bold text-slate-900">Kunci Permanen Batch Kelulusan</h2>
-                <p class="text-xs text-slate-600">Mengubah siswa berstatus <strong>Lulus</strong> menjadi <strong>ALUMNI</strong>, menghasilkan SHA-256 snapshot, dan mengunci karya/sertifikat terverifikasi.</p>
+                <h2 class="font-bold text-base text-foreground">Kunci Permanen Batch Kelulusan</h2>
+                <p class="text-xs text-muted-foreground">Mengubah siswa berstatus <strong class="text-foreground">Lulus</strong> menjadi <strong class="text-foreground">ALUMNI</strong>, menghasilkan SHA-256 snapshot, dan mengunci karya/sertifikat terverifikasi.</p>
                 <div class="flex items-center gap-3">
-                    <input type="number" name="graduation_year" value="{{ date('Y') }}" required class="w-32 rounded-lg border border-slate-300 px-3 py-2 text-sm">
-                    <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold cursor-pointer">
+                    <x-ui.input type="number" name="graduation_year" value="{{ date('Y') }}" required class="w-32" />
+                    <x-ui.button type="submit" variant="primary" size="lg" data-motion-press>
                         Kunci Batch Kelulusan
-                    </button>
+                    </x-ui.button>
                 </div>
             </form>
 
-            <form method="POST" action="{{ route('admin.graduations.import-csv') }}" enctype="multipart/form-data" class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
+            <form method="POST" action="{{ route('admin.graduations.import-csv') }}" enctype="multipart/form-data" class="bg-card rounded-2xl border border-border p-6 space-y-3">
                 @csrf
-                <h2 class="font-bold text-slate-900 text-sm">Impor CSV Kelulusan (nisn,tahun,no_skl,status,predikat,published_at)</h2>
-                <input type="file" name="csv_file" accept=".csv,.txt" required class="w-full text-sm">
-                <button type="submit" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-xs font-semibold cursor-pointer">Impor CSV</button>
+                <h2 class="font-bold text-foreground text-sm">Impor CSV Kelulusan (nisn,tahun,no_skl,status,predikat,published_at)</h2>
+                <input type="file" name="csv_file" accept=".csv,.txt" required class="w-full text-xs text-muted-foreground">
+                <x-ui.button type="submit" variant="outline" size="md">Impor CSV</x-ui.button>
             </form>
 
-            <form method="POST" action="{{ route('admin.graduations.assets') }}" enctype="multipart/form-data" class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
+            <form method="POST" action="{{ route('admin.graduations.assets') }}" enctype="multipart/form-data" class="bg-card rounded-2xl border border-border p-6 space-y-3">
                 @csrf
-                <h2 class="font-bold text-slate-900 text-sm">Aset TTD &amp; Stempel Kepala Sekolah (Storage Privat)</h2>
-                <div class="grid grid-cols-2 gap-3 text-xs">
+                <h2 class="font-bold text-foreground text-sm">Aset TTD &amp; Stempel Kepala Sekolah (Storage Privat)</h2>
+                <div class="grid grid-cols-2 gap-3 text-xs text-muted-foreground">
                     <div>
-                        <label class="block mb-1 font-medium">TTD Kepsek (PNG)</label>
+                        <x-ui.label>TTD Kepsek (PNG)</x-ui.label>
                         <input type="file" name="signature" accept="image/png,image/jpeg">
                     </div>
                     <div>
-                        <label class="block mb-1 font-medium">Stempel Sekolah (PNG)</label>
+                        <x-ui.label>Stempel Sekolah (PNG)</x-ui.label>
                         <input type="file" name="stamp" accept="image/png,image/jpeg">
                     </div>
                 </div>
-                <button type="submit" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-xs font-semibold cursor-pointer">Unggah Aset SKL</button>
+                <x-ui.button type="submit" variant="outline" size="md">Unggah Aset SKL</x-ui.button>
             </form>
         </div>
     </div>
 
-    <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
-        <table class="min-w-full text-sm text-left">
-            <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
-                <tr>
-                    <th class="px-4 py-3">Siswa</th>
-                    <th class="px-4 py-3">Jurusan / Tahun</th>
-                    <th class="px-4 py-3">No. SKL</th>
-                    <th class="px-4 py-3">Status</th>
-                    <th class="px-4 py-3">Rilis</th>
-                    <th class="px-4 py-3">Kunci</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200">
-                @foreach ($records as $record)
-                    <tr>
-                        <td class="px-4 py-3 font-medium text-slate-900">{{ $record->studentProfile->user->name }}</td>
-                        <td class="px-4 py-3 text-slate-600">{{ $record->studentProfile->major->code }} / {{ $record->graduation_year }}</td>
-                        <td class="px-4 py-3 text-slate-600">{{ $record->skl_number ?? '-' }}</td>
-                        <td class="px-4 py-3">{{ $record->graduation_status->label() }}</td>
-                        <td class="px-4 py-3 text-xs text-slate-500">{{ $record->published_at?->format('d M Y H:i') ?? 'Belum dijadwalkan' }}</td>
-                        <td class="px-4 py-3">
-                            @if ($record->locked_at)
-                                <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Terkunci</span>
-                            @else
-                                <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Draft</span>
-                            @endif
-                        </td>
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
-    </div>
+    <x-ui.table>
+        <x-slot:head>
+            <tr>
+                <th class="px-5 py-3 font-semibold">Siswa</th>
+                <th class="px-5 py-3 font-semibold">Jurusan / Tahun</th>
+                <th class="px-5 py-3 font-semibold">No. SKL</th>
+                <th class="px-5 py-3 font-semibold">Status</th>
+                <th class="px-5 py-3 font-semibold">Rilis</th>
+                <th class="px-5 py-3 font-semibold">Kunci</th>
+            </tr>
+        </x-slot:head>
+        @foreach ($records as $record)
+            <tr>
+                <td class="px-5 py-3 font-semibold text-foreground">{{ $record->studentProfile->user->name }}</td>
+                <td class="px-5 py-3 text-muted-foreground">{{ $record->studentProfile->major->code }} / {{ $record->graduation_year }}</td>
+                <td class="px-5 py-3 text-muted-foreground">{{ $record->skl_number ?? '-' }}</td>
+                <td class="px-5 py-3 text-foreground">{{ $record->graduation_status->label() }}</td>
+                <td class="px-5 py-3 text-muted-foreground">{{ $record->published_at?->format('d M Y H:i') ?? 'Belum dijadwalkan' }}</td>
+                <td class="px-5 py-3">
+                    @if ($record->locked_at)
+                        <x-ui.badge variant="ink">Terkunci</x-ui.badge>
+                    @else
+                        <x-ui.badge variant="outline">Draft</x-ui.badge>
+                    @endif
+                </td>
+            </tr>
+        @endforeach
+    </x-ui.table>
 </div>
 @endsection

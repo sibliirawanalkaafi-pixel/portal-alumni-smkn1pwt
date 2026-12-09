@@ -5,10 +5,38 @@ namespace App\Http\Controllers\Public;
 use App\Enums\VerificationStatus;
 use App\Http\Controllers\Controller;
 use App\Models\GraduationRecord;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class HrdVerifyController extends Controller
 {
+    public function lookupForm(): View
+    {
+        return view('verify.lookup');
+    }
+
+    public function lookupSubmit(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'verification_code' => ['required', 'string', 'max:40'],
+        ]);
+
+        $code = strtoupper(trim($validated['verification_code']));
+
+        $record = GraduationRecord::where('verification_code', $code)->first();
+
+        if (! $record || ! $record->isPublished()) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'verification_code' => 'Kode verifikasi SKL tidak ditemukan atau kelulusan belum dipublikasikan.',
+                ]);
+        }
+
+        return redirect()->route('verify.show', $record->verification_code);
+    }
+
     public function show(string $verificationCode): View
     {
         $record = GraduationRecord::with([

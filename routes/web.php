@@ -1,7 +1,10 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminAnnouncementController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminGraduationController;
+use App\Http\Controllers\Admin\AdminMajorController;
+use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Portal\BindPersonalEmailController;
 use App\Http\Controllers\Portal\CertificateController;
@@ -10,6 +13,7 @@ use App\Http\Controllers\Portal\PortfolioLogbookController;
 use App\Http\Controllers\Portal\ProfileSettingsController;
 use App\Http\Controllers\Public\GraduationGateController;
 use App\Http\Controllers\Public\HrdVerifyController;
+use App\Http\Controllers\Public\PublicAnnouncementController;
 use App\Http\Controllers\Public\PublicDirectoryController;
 use App\Http\Controllers\Public\SitemapController;
 use App\Http\Controllers\Teacher\TeacherReviewController;
@@ -19,7 +23,10 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PublicDirectoryController::class, 'home'])->name('public.home');
 Route::get('/alumni', [PublicDirectoryController::class, 'alumniIndex'])->name('public.alumni.index');
 Route::get('/alumni/{slug}', [PublicDirectoryController::class, 'alumniShow'])->name('public.alumni.show');
+Route::get('/karya', [PublicDirectoryController::class, 'karyaIndex'])->name('public.karya.index');
 Route::get('/karya/{slug}', [PublicDirectoryController::class, 'portfolioShow'])->name('public.karya.show');
+Route::get('/pengumuman', [PublicAnnouncementController::class, 'index'])->name('public.pengumuman.index');
+Route::get('/pengumuman/{slug}', [PublicAnnouncementController::class, 'show'])->name('public.pengumuman.show');
 Route::get('/angkatan/{tahun}', [PublicDirectoryController::class, 'cohortHub'])
     ->whereNumber('tahun')
     ->name('public.angkatan.show');
@@ -36,6 +43,10 @@ Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots.tx
 // Zone 2 & 3: HRD Verify + Private Gate/Portal/Admin
 Route::middleware('private.zone')->group(function (): void {
     // HRD Verification Zone (noindex, nofollow, no-store, throttle 30/min)
+    Route::get('/verifikasi', [HrdVerifyController::class, 'lookupForm'])->name('verify.lookup');
+    Route::post('/verifikasi', [HrdVerifyController::class, 'lookupSubmit'])
+        ->middleware('throttle:30,1')
+        ->name('verify.lookup.submit');
     Route::get('/verify/{verification_code}', [HrdVerifyController::class, 'show'])
         ->middleware('throttle:30,1')
         ->name('verify.show');
@@ -102,5 +113,18 @@ Route::middleware('private.zone')->group(function (): void {
             Route::post('/kelulusan/import-csv', [AdminGraduationController::class, 'importCsv'])->name('graduations.import-csv');
             Route::post('/kelulusan/lock-batch', [AdminGraduationController::class, 'lockBatch'])->name('graduations.lock-batch');
             Route::post('/kelulusan/assets', [AdminGraduationController::class, 'uploadSchoolAssets'])->name('graduations.assets');
+
+            Route::resource('pengumuman', AdminAnnouncementController::class)
+                ->names('announcements')
+                ->parameters(['pengumuman' => 'announcement'])
+                ->except(['show']);
+
+            Route::get('/jurusan', [AdminMajorController::class, 'index'])->name('majors.index');
+            Route::post('/jurusan', [AdminMajorController::class, 'store'])->name('majors.store');
+            Route::put('/jurusan/{major}', [AdminMajorController::class, 'update'])->name('majors.update');
+
+            Route::get('/pengguna', [AdminUserController::class, 'index'])->name('users.index');
+            Route::post('/pengguna', [AdminUserController::class, 'store'])->name('users.store');
+            Route::post('/pengguna/{user}/toggle-active', [AdminUserController::class, 'toggleActive'])->name('users.toggle-active');
         });
 });
