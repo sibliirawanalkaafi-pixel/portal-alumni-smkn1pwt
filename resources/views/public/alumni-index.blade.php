@@ -15,8 +15,8 @@
 @section('hero_header')
 <x-public.page-hero
     active="alumni"
-    title="Direktori Alumni & Talenta SMK"
-    subtitle="Menampilkan profil terverifikasi yang memenuhi standar kualitas dan persetujuan UU PDP."
+    title="Direktori Alumni & Talenta"
+    subtitle="Profil alumni terverifikasi berdasarkan jurusan, angkatan, dan keahlian."
 >
     <form method="GET" action="{{ route('public.alumni.index') }}" class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
         <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama / keahlian..."

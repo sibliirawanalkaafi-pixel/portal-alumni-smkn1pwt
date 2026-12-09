@@ -16,7 +16,7 @@
 <x-public.page-hero
     active="pengumuman"
     title="Pengumuman & Info BKK"
-    subtitle="Pembaruan resmi Tata Usaha, jadwal akademik, dan informasi mitra industri Bursa Kerja Khusus."
+    subtitle="Informasi resmi Tata Usaha, jadwal akademik, dan info mitra BKK."
 >
     <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
         <a href="{{ route('public.pengumuman.index') }}"

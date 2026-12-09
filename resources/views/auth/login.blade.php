@@ -25,10 +25,10 @@
                     <div class="space-y-2">
                         <x-ui.badge variant="default">SMK Negeri 1 Purwokerto</x-ui.badge>
                         <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#0f172a]">
-                            Satu Gerbang untuk Siswa, Alumni, Guru &amp; Tata Usaha
+                            Portal Siswa, Alumni, Guru &amp; TU
                         </h2>
                         <p class="text-sm text-[#64748b] leading-relaxed max-w-xl">
-                            Kelola logbook karya, validasi portofolio jurusan, perbarui tracer study, dan terbitkan SKL digital ber-QR resmi dalam satu ekosistem terpadu.
+                            Kelola logbook karya, validasi portofolio, tracer study, dan SKL digital ber-QR.
                         </p>
                     </div>
 
@@ -51,15 +51,15 @@
                 <div class="border-t border-slate-300 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-300 bg-white text-xs">
                     <div class="p-5 space-y-1">
                         <p class="font-bold text-[#0084f4]">01 / Siswa &amp; Alumni</p>
-                        <p class="text-[#64748b]">Masuk dengan NISN 10 digit atau email pribadi terverifikasi.</p>
+                        <p class="text-[#64748b]">Masuk dengan NISN atau email pribadi.</p>
                     </div>
                     <div class="p-5 space-y-1">
                         <p class="font-bold text-[#16a34a]">02 / Guru Produktif</p>
-                        <p class="text-[#64748b]">Review karya siswa dan validasi sertifikat sesuai jurusan.</p>
+                        <p class="text-[#64748b]">Review karya dan validasi sertifikat.</p>
                     </div>
                     <div class="p-5 space-y-1">
                         <p class="font-bold text-[#0f172a]">03 / Admin TU</p>
-                        <p class="text-[#64748b]">Kelola kelulusan, nomor SKL, pengumuman, dan akun.</p>
+                        <p class="text-[#64748b]">Kelola kelulusan, SKL, dan akun.</p>
                     </div>
                 </div>
             </div>
@@ -73,7 +73,7 @@
                     </x-ui.badge>
                     <h1 class="text-2xl sm:text-3xl font-bold text-[#0f172a]">Masuk Portal</h1>
                     <p class="text-xs sm:text-sm text-[#64748b]">
-                        Gunakan <strong>NISN (10 digit)</strong> untuk siswa atau <strong>Email</strong> untuk alumni, guru, dan admin TU.
+                        Gunakan <strong>NISN</strong> (siswa) atau <strong>Email</strong> (alumni, guru, admin).
                     </p>
                 </div>
 

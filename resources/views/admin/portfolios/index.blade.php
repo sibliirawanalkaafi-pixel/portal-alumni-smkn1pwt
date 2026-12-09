@@ -16,7 +16,7 @@
         <div>
             <x-ui.badge variant="default">Moderasi Konten</x-ui.badge>
             <h1 class="text-2xl sm:text-3xl font-bold text-[#0f172a] mt-1.5">Kelola Karya &amp; Take Down</h1>
-            <p class="text-sm text-[#64748b] mt-1">Pantau seluruh karya siswa/alumni, lakukan take down apabila konten tidak sesuai pedoman sekolah, serta moderasi komentar publik.</p>
+            <p class="text-sm text-[#64748b] mt-1">Pantau karya siswa/alumni, take down konten bermasalah, dan moderasi komentar.</p>
         </div>
         <div class="grid grid-cols-3 border border-slate-300 divide-x divide-slate-300 bg-white text-center text-xs">
             <div class="px-4 py-2.5">

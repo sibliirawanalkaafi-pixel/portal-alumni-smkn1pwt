@@ -15,7 +15,7 @@
     <div>
         <x-ui.badge variant="default">Konfigurasi Dinamis</x-ui.badge>
         <h1 class="text-2xl sm:text-3xl font-bold text-[#0f172a] mt-1.5">Edit Identitas &amp; Konten Website</h1>
-        <p class="text-sm text-[#64748b] mt-1">Perubahan di halaman ini langsung memperbarui nama sekolah, kontak resmi, kepala sekolah pada SKL PDF, dan teks footer publik.</p>
+        <p class="text-sm text-[#64748b] mt-1">Atur nama sekolah, kontak resmi, kepala sekolah di SKL PDF, dan footer.</p>
     </div>
 
     <form method="POST" action="{{ route('admin.settings.update') }}" class="border border-slate-300 bg-white p-6 sm:p-8 space-y-5">

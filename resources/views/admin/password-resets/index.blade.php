@@ -16,7 +16,7 @@
         <div>
             <x-ui.badge variant="default">Layanan Akun TU</x-ui.badge>
             <h1 class="text-2xl sm:text-3xl font-bold text-[#0f172a] mt-1.5">Permintaan Reset Kata Sandi</h1>
-            <p class="text-sm text-[#64748b] mt-1">Siswa, alumni, atau guru yang lupa kata sandi mengajukan permintaan ke Tata Usaha untuk dibuatkan kata sandi sementara.</p>
+            <p class="text-sm text-[#64748b] mt-1">Kelola permintaan kata sandi sementara dari siswa, alumni, atau guru.</p>
         </div>
         <div class="border border-slate-300 bg-white px-5 py-2.5 text-xs">
             <span class="text-[#64748b]">Menunggu Tindakan:</span>

@@ -9,8 +9,8 @@
 @section('hero_header')
 <x-public.page-hero
     active="cek-kelulusan"
-    title="Verifikasi Kredensial SKL HRD"
-    subtitle="Gerbang validasi keaslian Surat Keterangan Lulus (SKL) Digital dan sertifikat kompetensi lulusan SMK Negeri 1 Purwokerto."
+    title="Verifikasi SKL HRD"
+    subtitle="Validasi keaslian SKL Digital dan sertifikat lulusan SMK Negeri 1 Purwokerto."
 />
 @endsection
 
@@ -35,7 +35,7 @@
                     </span>
                     <h2 class="text-2xl sm:text-3xl font-bold text-[#0f172a] tracking-tight">Cek Keaslian SKL Digital</h2>
                     <p class="text-sm text-[#64748b] leading-relaxed">
-                        Masukkan kode verifikasi 26-karakter (ULID) yang tercetak di bawah QR Code pada dokumen SKL siswa untuk memvalidasi keabsahan kelulusan secara langsung.
+                        Masukkan kode ULID 26-karakter di bawah QR Code SKL untuk cek keabsahan kelulusan.
                     </p>
                 </div>
 
@@ -43,22 +43,22 @@
                     <div class="px-4 py-3.5 flex items-start gap-3">
                         <span class="font-bold text-[#0084f4] shrink-0">01</span>
                         <div>
-                            <p class="font-semibold text-[#0f172a]">Integritas Kriptografi SHA-256</p>
-                            <p class="text-[#64748b] mt-0.5">Snapshot data kelulusan dikunci permanen oleh Tata Usaha sekolah saat SKL diterbitkan.</p>
+                            <p class="font-semibold text-[#0f172a]">Integritas SHA-256</p>
+                            <p class="text-[#64748b] mt-0.5">Data kelulusan dikunci permanen saat SKL diterbitkan.</p>
                         </div>
                     </div>
                     <div class="px-4 py-3.5 flex items-start gap-3">
                         <span class="font-bold text-[#0084f4] shrink-0">02</span>
                         <div>
-                            <p class="font-semibold text-[#0f172a]">Kepatuhan Privasi UU PDP</p>
-                            <p class="text-[#64748b] mt-0.5">Hanya menampilkan nama, jurusan, status lulus, nomor SKL, dan sertifikat terverifikasi tanpa NISN atau tanggal lahir.</p>
+                            <p class="font-semibold text-[#0f172a]">Privasi UU PDP</p>
+                            <p class="text-[#64748b] mt-0.5">Menampilkan nama, jurusan, status lulus, nomor SKL, dan sertifikat tanpa PII.</p>
                         </div>
                     </div>
                     <div class="px-4 py-3.5 flex items-start gap-3">
                         <span class="font-bold text-[#0084f4] shrink-0">03</span>
                         <div>
-                            <p class="font-semibold text-[#0f172a]">Pindai QR atau Input Manual</p>
-                            <p class="text-[#64748b] mt-0.5">Pemindaian kamera langsung membuka halaman hasil, atau ketik kode 26 karakter pada kolom di samping.</p>
+                            <p class="font-semibold text-[#0f172a]">Pindai QR atau Input Kode</p>
+                            <p class="text-[#64748b] mt-0.5">Scan QR dengan kamera atau ketik kode 26 karakter di samping.</p>
                         </div>
                     </div>
                 </div>

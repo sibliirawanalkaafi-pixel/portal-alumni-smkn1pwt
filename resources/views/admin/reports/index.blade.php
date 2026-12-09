@@ -22,7 +22,7 @@
     <div>
         <x-ui.badge variant="default">Pelaporan Tata Usaha</x-ui.badge>
         <h1 class="text-2xl sm:text-3xl font-bold text-[#0f172a] mt-1.5">Laporan Akademik, Tracer &amp; Karya</h1>
-        <p class="text-sm text-[#64748b] mt-1">Rekapitulasi data siswa, kelulusan SKL, sebaran karir alumni, serta unduhan CSV resmi.</p>
+        <p class="text-sm text-[#64748b] mt-1">Rekap data siswa, kelulusan SKL, karir alumni, dan ekspor CSV.</p>
     </div>
 
     <div class="grid grid-cols-2 lg:grid-cols-6 border border-slate-300 bg-slate-300 gap-px">

@@ -51,7 +51,7 @@ class CertificateController extends Controller
         ]);
 
         $file = $request->file('document');
-        $ext = strtolower($file->getClientOriginalExtension() ?: $file->extension() ?: 'bin');
+        $ext = strtolower($file->extension() ?: 'bin');
         $path = "certificates/{$profile->id}/".Str::uuid().".{$ext}";
         Storage::disk('private')->put($path, file_get_contents($file->getRealPath()));
 

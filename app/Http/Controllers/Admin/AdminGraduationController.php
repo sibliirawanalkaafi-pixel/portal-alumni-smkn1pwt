@@ -112,7 +112,7 @@ class AdminGraduationController extends Controller
                         'graduation_status' => GraduationStatus::tryFrom(trim((string) $status)) ?? GraduationStatus::Passed,
                         'predicate' => $predicate ? trim((string) $predicate) : null,
                         'published_at' => $publishedAt ? trim((string) $publishedAt) : null,
-                        'access_pin_hash' => $existing?->access_pin_hash ?? Hash::make('123456'),
+                        'access_pin_hash' => $existing?->access_pin_hash,
                         'verification_code' => $existing?->verification_code ?? (string) Str::ulid(),
                     ]
                 );

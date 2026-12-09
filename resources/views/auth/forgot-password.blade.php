@@ -13,24 +13,24 @@
             <div class="lg:col-span-5 p-8 sm:p-12 bg-[#fafbfc] flex flex-col justify-between gap-8">
                 <div class="space-y-3">
                     <span class="text-xs font-bold uppercase tracking-wider text-[#0084f4]">Layanan Akun Tata Usaha</span>
-                    <h1 class="text-2xl sm:text-3xl font-bold text-[#0f172a] tracking-tight">Lupa Kata Sandi Portal</h1>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-[#0f172a] tracking-tight">Lupa Kata Sandi</h1>
                     <p class="text-sm text-[#64748b] leading-relaxed">
-                        Demi keamanan akun sekolah dan kepatuhan UU PDP, reset kata sandi diproses langsung oleh petugas Tata Usaha (TU) SMK Negeri 1 Purwokerto.
+                        Reset kata sandi diproses langsung oleh Tata Usaha (TU) sekolah.
                     </p>
                 </div>
 
                 <div class="border border-slate-300 bg-white divide-y divide-slate-200 text-xs">
                     <div class="px-4 py-3 flex items-center gap-3">
                         <span class="font-bold text-[#0084f4]">01</span>
-                        <span class="text-[#475569]">Kirim permintaan menggunakan NISN 10 digit atau Email akun Anda.</span>
+                        <span class="text-[#475569]">Kirim NISN 10 digit atau Email akun Anda.</span>
                     </div>
                     <div class="px-4 py-3 flex items-center gap-3">
                         <span class="font-bold text-[#0084f4]">02</span>
-                        <span class="text-[#475569]">Admin TU memverifikasi identitas Anda dan membuat kata sandi sementara.</span>
+                        <span class="text-[#475569]">TU memverifikasi dan membuat sandi sementara.</span>
                     </div>
                     <div class="px-4 py-3 flex items-center gap-3">
                         <span class="font-bold text-[#0084f4]">03</span>
-                        <span class="text-[#475569]">Ambil kata sandi sementara di ruang TU atau melalui wali kelas Anda.</span>
+                        <span class="text-[#475569]">Ambil sandi sementara di ruang TU atau wali kelas.</span>
                     </div>
                 </div>
             </div>

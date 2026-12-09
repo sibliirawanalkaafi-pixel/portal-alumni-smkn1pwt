@@ -21,7 +21,7 @@
     <div>
         <x-ui.badge variant="default">Pengaturan Akun &amp; UU PDP</x-ui.badge>
         <h1 class="text-2xl font-bold text-[#0f172a] mt-1.5">Edit Profil &amp; Privasi</h1>
-        <p class="text-xs text-[#64748b] mt-0.5">Perbarui profil publik, riwayat karir, keahlian, dan persetujuan visibilitas sesuai UU PDP.</p>
+        <p class="text-xs text-[#64748b] mt-0.5">Atur profil publik, riwayat karir, keahlian, dan persetujuan UU PDP.</p>
     </div>
 
     <form method="POST" action="{{ route('portal.profile.update') }}" enctype="multipart/form-data" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

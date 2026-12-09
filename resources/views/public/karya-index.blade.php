@@ -16,7 +16,7 @@
 <x-public.page-hero
     active="karya"
     title="Galeri Karya Siswa & Alumni"
-    subtitle="Studi kasus proyek praktik, PKL industri, dan UKK dari seluruh kompetensi keahlian."
+    subtitle="Proyek praktik, PKL, dan UKK dari seluruh kompetensi keahlian."
 >
     <form method="GET" action="{{ route('public.karya.index') }}" class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
         <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari judul karya, teknologi, atau siswa..."

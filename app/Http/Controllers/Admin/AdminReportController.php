@@ -68,7 +68,7 @@ class AdminReportController extends Controller
                     ->orderByDesc('graduation_year')
                     ->chunk(200, function ($rows) use ($handle): void {
                         foreach ($rows as $row) {
-                            fputcsv($handle, [
+                            $this->writeCsvRow($handle, [
                                 $row->studentProfile?->user?->nisn ?? '-',
                                 $row->studentProfile?->user?->name ?? '-',
                                 $row->studentProfile?->major?->code ?? '-',
@@ -86,7 +86,7 @@ class AdminReportController extends Controller
                     ->latest()
                     ->chunk(200, function ($rows) use ($handle): void {
                         foreach ($rows as $row) {
-                            fputcsv($handle, [
+                            $this->writeCsvRow($handle, [
                                 $row->title,
                                 $row->category->label(),
                                 $row->studentProfile?->user?->name ?? '-',
@@ -104,7 +104,7 @@ class AdminReportController extends Controller
                     ->orderByDesc('cohort_year')
                     ->chunk(200, function ($rows) use ($handle): void {
                         foreach ($rows as $row) {
-                            fputcsv($handle, [
+                            $this->writeCsvRow($handle, [
                                 $row->user?->nisn ?? '-',
                                 $row->user?->name ?? '-',
                                 $row->major?->code ?? '-',
@@ -122,5 +122,25 @@ class AdminReportController extends Controller
         }, $filename, [
             'Content-Type' => 'text/csv; charset=UTF-8',
         ]);
+    }
+
+    /**
+     * Neutralizes spreadsheet formula injection (CWE-1236) before writing a CSV row.
+     *
+     * @param  resource  $handle
+     * @param  array<int, mixed>  $row
+     */
+    private function writeCsvRow($handle, array $row): void
+    {
+        $sanitized = array_map(static function (mixed $cell): string {
+            $value = (string) ($cell ?? '');
+            if ($value !== '-' && ! is_numeric($value) && preg_match('/^[=+\-@\t\r]/', $value) === 1) {
+                return "'".$value;
+            }
+
+            return $value;
+        }, $row);
+
+        fputcsv($handle, $sanitized);
     }
 }

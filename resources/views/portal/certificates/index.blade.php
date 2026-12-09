@@ -15,7 +15,7 @@
     <div>
         <x-ui.badge variant="default">Dokumen Kompetensi</x-ui.badge>
         <h1 class="text-2xl font-bold text-[#0f172a] mt-1.5">Brankas Sertifikat &amp; Kredensial</h1>
-        <p class="text-xs text-[#64748b] mt-0.5">Simpan sertifikat kompetensi LSP/BNSP atau industri secara privat dan ajukan verifikasi guru produktif.</p>
+        <p class="text-xs text-[#64748b] mt-0.5">Unggah sertifikat LSP/BNSP atau industri untuk diverifikasi guru.</p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', config('app.name', 'Portal Alumni SMK'))</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-smkn1-purwokerto.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo-smkn1-purwokerto.png') }}">
+    <meta property="og:image" content="{{ asset('images/logo-smkn1-purwokerto.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -202,9 +205,9 @@
                     <div class="p-6 xl:p-7 space-y-3">
                         <h2 class="text-xs font-bold uppercase tracking-wider text-[#0f172a]">Sekolah</h2>
                         <ul class="space-y-2.5 text-xs sm:text-sm text-[#475569]">
-                            <li><a href="{{ url('/#jurusan') }}" class="hover:text-[#0084f4] transition">Program Keahlian</a></li>
-                            <li><a href="{{ route('public.karya.index') }}" class="hover:text-[#0084f4] transition">Galeri Karya</a></li>
-                            <li><a href="{{ route('public.alumni.index') }}" class="hover:text-[#0084f4] transition">Direktori Alumni</a></li>
+                            <li><a href="{{ url('/#jurusan') }}" class="hover:text-[#0084f4] transition">Jurusan</a></li>
+                            <li><a href="{{ route('public.karya.index') }}" class="hover:text-[#0084f4] transition">Karya</a></li>
+                            <li><a href="{{ route('public.alumni.index') }}" class="hover:text-[#0084f4] transition">Alumni</a></li>
                             <li><a href="{{ route('public.pengumuman.index') }}" class="hover:text-[#0084f4] transition">Pengumuman</a></li>
                         </ul>
                     </div>
@@ -215,7 +218,7 @@
                             <li><a href="{{ route('cek-kelulusan.show') }}" class="hover:text-[#0084f4] transition">Cek Kelulusan</a></li>
                             <li><a href="{{ route('verify.lookup') }}" class="hover:text-[#0084f4] transition">Verifikasi HRD</a></li>
                             <li><a href="{{ route('login') }}" class="hover:text-[#0084f4] transition">Masuk Portal</a></li>
-                            <li><a href="{{ route('password.request') }}" class="hover:text-[#0084f4] transition">Lupa Kata Sandi</a></li>
+                            <li><a href="{{ route('password.request') }}" class="hover:text-[#0084f4] transition">Lupa Sandi</a></li>
                         </ul>
                     </div>
 
@@ -232,10 +235,10 @@
                     <div class="p-6 xl:p-7 space-y-3 min-w-0">
                         <h2 class="text-xs font-bold uppercase tracking-wider text-[#0f172a]">Kepatuhan</h2>
                         <ul class="space-y-2.5 text-xs sm:text-sm text-[#475569]">
-                            <li><a href="{{ route('public.tos', ['tab' => 'privacy']) }}" class="hover:text-[#0084f4] transition">Kebijakan Privasi</a></li>
-                            <li><a href="{{ route('public.tos', ['tab' => 'terms']) }}" class="hover:text-[#0084f4] transition">Ketentuan Layanan (TOS)</a></li>
-                            <li class="text-xs leading-relaxed">{{ $siteSettings['service_hours'] }}</li>
-                            <li><a href="mailto:{{ $siteSettings['school_email'] }}" class="text-xs break-all hover:text-[#0084f4] transition">{{ $siteSettings['school_email'] }}</a></li>
+                            <li><a href="{{ route('public.tos', ['tab' => 'privacy']) }}" class="hover:text-[#0084f4] transition">Privasi</a></li>
+                            <li><a href="{{ route('public.tos', ['tab' => 'terms']) }}" class="hover:text-[#0084f4] transition">Ketentuan</a></li>
+                            <li class="text-xs">{{ str_replace(['Senin–Jumat', 'Senin-Jumat', ' WIB'], ['Sen–Jum', 'Sen–Jum', ''], $siteSettings['service_hours']) }}</li>
+                            <li><a href="mailto:{{ $siteSettings['school_email'] }}" title="{{ $siteSettings['school_email'] }}" class="text-xs hover:text-[#0084f4] transition">Email TU</a></li>
                         </ul>
                     </div>
                 </div>

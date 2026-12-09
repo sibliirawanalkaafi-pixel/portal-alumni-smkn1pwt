@@ -91,19 +91,19 @@
                 </h1>
 
                 <p data-motion-hero class="text-sm sm:text-base text-[#64748b] max-w-xl leading-relaxed">
-                    Portofolio siswa tervalidasi guru produktif, SKL digital ber-QR resmi, dan direktori alumni terverifikasi dalam satu portal sekolah.
+                    Portofolio siswa tervalidasi, SKL digital ber-QR, dan direktori alumni dalam satu portal.
                 </p>
 
                 <div data-motion-hero class="flex flex-wrap items-center gap-3 pt-2">
                     <a href="{{ route('cek-kelulusan.show') }}" data-motion-press
                         class="inline-flex items-center gap-2 bg-[#0f172a] hover:bg-[#0084f4] text-white px-6 py-3.5 text-xs sm:text-sm font-semibold transition">
                         <i data-lucide="file-check-2" class="h-4 w-4"></i>
-                        <span>Cek Kelulusan Resmi</span>
+                        <span>Cek Kelulusan</span>
                     </a>
                     <a href="{{ route('public.karya.index') }}" data-motion-press
                         class="inline-flex items-center gap-2 border border-slate-300 bg-white hover:border-[#0084f4] hover:text-[#0084f4] text-[#0f172a] px-6 py-3.5 text-xs sm:text-sm font-semibold transition">
                         <i data-lucide="book-open" class="h-4 w-4"></i>
-                        <span>Jelajahi Karya</span>
+                        <span>Galeri Karya</span>
                     </a>
                 </div>
             </div>
@@ -202,24 +202,24 @@
 @php
     $faqs = [
         [
-            'q' => 'Bagaimana cara memeriksa kelulusan dan mengunduh SKL Digital?',
-            'a' => 'Buka halaman Cek Kelulusan, lalu masukkan NISN (10 digit), PIN akses 6-digit dari Tata Usaha, dan tanggal lahir sesuai data sekolah. Layanan aktif sesuai jadwal rilis resmi Tata Usaha.',
+            'q' => 'Bagaimana cara cek kelulusan dan unduh SKL?',
+            'a' => 'Buka Cek Kelulusan, lalu masukkan NISN (10 digit), PIN 6-digit dari TU, dan tanggal lahir sesuai jadwal rilis.',
         ],
         [
-            'q' => 'Apakah tim HRD dapat memverifikasi keaslian SKL tanpa melihat data pribadi siswa?',
-            'a' => 'Ya. Setiap SKL Digital memiliki QR Code dan kode ULID 26-karakter yang mengarah ke halaman verifikasi HRD. Halaman tersebut hanya menampilkan nama, jurusan, status lulus, nomor SKL, dan sertifikat terverifikasi tanpa NISN atau tanggal lahir.',
+            'q' => 'Apakah HRD bisa verifikasi SKL tanpa melihat data pribadi?',
+            'a' => 'Ya. Pindai QR Code atau masukkan kode ULID 26-karakter untuk melihat status lulus, nomor SKL, dan sertifikat tanpa NISN/tanggal lahir.',
         ],
         [
-            'q' => 'Apa syarat agar profil siswa atau alumni tampil di direktori publik & Google?',
-            'a' => 'Profil harus diatur Publik, memiliki persetujuan orang tua/wali (UU PDP), bio minimal 100 kata, minimal 1 karya disetujui guru dengan narasi minimal 120 kata, serta memiliki catatan endorsement guru atau sertifikat terverifikasi.',
+            'q' => 'Apa syarat profil tampil di direktori publik?',
+            'a' => 'Profil Publik, izin orang tua/wali, bio min. 100 kata, min. 1 karya disetujui (120 kata), dan endorsement guru atau sertifikat terverifikasi.',
         ],
         [
-            'q' => 'Bagaimana alumni mengakses portal setelah email sekolah dinonaktifkan?',
-            'a' => 'Alumni wajib menautkan email pribadi aktif pada saat login pertama setelah kelulusan sehingga tetap dapat masuk portal, memperbarui status karir tracer study, dan menambah karya mandiri.',
+            'q' => 'Bagaimana alumni login jika email sekolah nonaktif?',
+            'a' => 'Alumni wajib menautkan email pribadi aktif saat login pertama pasca-kelulusan.',
         ],
         [
-            'q' => 'Apakah karya dan sertifikat yang sudah dikunci sekolah masih bisa diubah?',
-            'a' => 'Catatan resmi sekolah (status kelulusan, nomor SKL, karya sekolah yang sudah disetujui, dan sertifikat terverifikasi) bersifat permanen setelah batch kelulusan dikunci. Alumni tetap dapat memperbarui bio, status karir, dan menambah karya mandiri.',
+            'q' => 'Apakah data kelulusan yang dikunci bisa diubah?',
+            'a' => 'Catatan resmi sekolah bersifat permanen setelah dikunci. Alumni tetap dapat memperbarui bio, status karir, dan karya mandiri.',
         ],
     ];
 @endphp
@@ -236,7 +236,7 @@
             <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-300">
                 <div data-motion-item class="lg:col-span-7 p-8 sm:p-12 lg:p-14 flex flex-col justify-center gap-6">
                     <p class="text-2xl sm:text-3xl lg:text-[2.15rem] font-semibold tracking-tight leading-[1.3] text-[#0f172a]">
-                        &ldquo;SMK Negeri 1 Purwokerto membekali lulusan dengan kompetensi keahlian terukur dan bukti karya nyata yang siap ditelusuri industri.&rdquo;
+                        &ldquo;Membekali lulusan dengan kompetensi terukur dan karya nyata siap kerja.&rdquo;
                     </p>
                     <p class="text-xs sm:text-sm text-[#64748b]">
                         <strong class="text-[#0f172a]">Drs. H. Ahmad Fauzan, M.Pd.</strong> &mdash; Kepala SMK Negeri 1 Purwokerto
@@ -342,12 +342,12 @@
             </div>
 
             <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-300">
-                <div data-motion-item class="lg:col-span-4 p-8 sm:p-12 bg-[#0f172a] text-white flex flex-col justify-between gap-8">
+                <div data-motion-item class="lg:col-span-4 p-8 sm:p-12 bg-white text-[#0f172a] flex flex-col justify-between gap-8">
                     <div class="space-y-3">
-                        <span class="text-[11px] uppercase tracking-wider text-sky-300">Layanan HRD &middot; Tanpa PII</span>
-                        <h2 class="text-2xl font-bold leading-snug">Verifikasi SKL Digital</h2>
-                        <p class="text-xs sm:text-sm text-white/75 leading-relaxed">
-                            Masukkan kode ULID 26-karakter di bawah QR Code SKL untuk memastikan keaslian kelulusan siswa tanpa membuka data pribadi.
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#0084f4]">Layanan HRD &middot; Tanpa PII</span>
+                        <h2 class="text-2xl font-bold leading-snug text-[#0f172a]">Verifikasi SKL Digital</h2>
+                        <p class="text-xs sm:text-sm text-[#64748b] leading-relaxed">
+                            Masukkan kode ULID 26-karakter di bawah QR Code SKL untuk cek keaslian kelulusan.
                         </p>
                     </div>
 
@@ -356,7 +356,7 @@
                         <label for="home_verification_code" class="sr-only">Kode Verifikasi SKL</label>
                         <input id="home_verification_code" type="text" name="verification_code" maxlength="40" required
                             placeholder="Kode ULID 26 karakter"
-                            class="w-full border border-white/20 bg-white/10 px-4 py-3 text-xs text-white placeholder:text-white/50 focus:border-sky-400 focus:outline-none">
+                            class="w-full border border-slate-300 bg-white px-4 py-3 text-xs text-[#0f172a] placeholder:text-slate-400 focus:border-[#0084f4] focus:outline-none">
                         <button type="submit" data-motion-press
                             class="w-full bg-[#0084f4] hover:bg-[#0267c1] text-white py-3 px-4 text-xs font-semibold transition cursor-pointer">
                             Verifikasi Sekarang
@@ -413,17 +413,17 @@
                 <div data-motion-item class="p-8 sm:p-10 space-y-2">
                     <span class="text-xs font-bold text-[#0084f4]">01 / LOGBOOK XI&ndash;XII</span>
                     <h3 class="text-base font-bold text-[#0f172a]">Catat Karya Sejak XI</h3>
-                    <p class="text-xs sm:text-sm text-[#64748b] leading-relaxed">Siswa mendokumentasikan proyek praktik, laporan PKL, serta sertifikat keahlian pada logbook pribadi.</p>
+                    <p class="text-xs sm:text-sm text-[#64748b] leading-relaxed">Dokumentasikan proyek, PKL, dan sertifikat keahlian di logbook pribadi.</p>
                 </div>
                 <div data-motion-item class="p-8 sm:p-10 space-y-2">
                     <span class="text-xs font-bold text-[#0084f4]">02 / VALIDASI GURU</span>
                     <h3 class="text-base font-bold text-[#0f172a]">Validasi Guru &amp; UKK</h3>
-                    <p class="text-xs sm:text-sm text-[#64748b] leading-relaxed">Guru produktif per jurusan memeriksa karya, memberi endorsement, dan memverifikasi sertifikat LSP P1.</p>
+                    <p class="text-xs sm:text-sm text-[#64748b] leading-relaxed">Guru produktif memvalidasi karya dan sertifikat kompetensi siswa.</p>
                 </div>
                 <div data-motion-item class="p-8 sm:p-10 space-y-2">
                     <span class="text-xs font-bold text-[#0084f4]">03 / SKL &amp; DIREKTORI</span>
                     <h3 class="text-base font-bold text-[#0f172a]">Terbit SKL &amp; Profil Publik</h3>
-                    <p class="text-xs sm:text-sm text-[#64748b] leading-relaxed">Tata Usaha menerbitkan SKL digital ber-QR resmi sementara portofolio alumni siap ditelusuri HRD.</p>
+                    <p class="text-xs sm:text-sm text-[#64748b] leading-relaxed">TU menerbitkan SKL ber-QR sementara profil alumni siap ditelusuri HRD.</p>
                 </div>
             </div>
 
@@ -471,10 +471,10 @@
                     <div class="space-y-3">
                         <span class="text-xs font-bold text-[#0084f4]">05 / FAQ</span>
                         <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#0f172a] leading-tight">
-                            Pertanyaan yang Sering Diajukan
+                            Tanya Jawab
                         </h2>
                         <p class="text-sm text-[#64748b] leading-relaxed">
-                            Hubungi Tata Usaha sekolah untuk bantuan akses NISN, PIN kelulusan, atau verifikasi SKL.
+                            Hubungi TU sekolah untuk bantuan NISN, PIN, atau verifikasi SKL.
                         </p>
                     </div>
                     <div>

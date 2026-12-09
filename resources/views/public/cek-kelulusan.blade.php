@@ -10,7 +10,7 @@
 <x-public.page-hero
     active="cek-kelulusan"
     title="Cek Kelulusan & SKL Digital"
-    subtitle="Masukkan NISN (10 digit), PIN 6-digit dari Tata Usaha, dan Tanggal Lahir Anda untuk mengunduh SKL resmi ber-QR."
+    subtitle="Masukkan NISN, PIN 6-digit dari TU, dan tanggal lahir untuk mengunduh SKL."
 />
 @endsection
 
@@ -22,7 +22,7 @@
                 <span class="text-xs font-bold uppercase tracking-wider text-[#0084f4]">Gate Kelulusan Resmi</span>
                 <h2 class="text-2xl font-bold text-[#0f172a]">Verifikasi Data Kelulusan</h2>
                 <p class="text-sm text-[#64748b] leading-relaxed">
-                    Gunakan kombinasi NISN (10 digit), PIN akses 6-digit dari Tata Usaha, dan tanggal lahir yang terdaftar pada sistem sekolah.
+                    Masukkan NISN, PIN 6-digit dari TU, dan tanggal lahir terdaftar.
                 </p>
             </div>
 
@@ -79,15 +79,15 @@
                 <div class="border border-slate-300 bg-white divide-y divide-slate-200 text-xs">
                     <div class="px-4 py-3 flex items-center gap-3">
                         <span class="font-bold text-[#0084f4]">01</span>
-                        <span class="text-[#475569]">Masukkan 10 digit NISN yang terdaftar di Dapodik sekolah.</span>
+                        <span class="text-[#475569]">Masukkan 10 digit NISN Dapodik.</span>
                     </div>
                     <div class="px-4 py-3 flex items-center gap-3">
                         <span class="font-bold text-[#0084f4]">02</span>
-                        <span class="text-[#475569]">Gunakan PIN 6-digit resmi yang dibagikan Tata Usaha.</span>
+                        <span class="text-[#475569]">Gunakan PIN 6-digit dari TU.</span>
                     </div>
                     <div class="px-4 py-3 flex items-center gap-3">
                         <span class="font-bold text-[#0084f4]">03</span>
-                        <span class="text-[#475569]">Unduh dokumen SKL PDF ber-QR terenkripsi SHA-256.</span>
+                        <span class="text-[#475569]">Unduh SKL PDF ber-QR resmi.</span>
                     </div>
                 </div>
             @endif

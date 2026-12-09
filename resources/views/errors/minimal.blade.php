@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>@yield('code') — @yield('title') | SMK Negeri 1 Purwokerto</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-smkn1-purwokerto.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo-smkn1-purwokerto.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">

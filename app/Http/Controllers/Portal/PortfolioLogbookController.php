@@ -170,8 +170,13 @@ class PortfolioLogbookController extends Controller
         }
 
         $nextStatus = $portfolio->approval_status;
-        if ($portfolio->source_type === PortfolioSourceType::SchoolLogbook && $request->boolean('submit_now')) {
-            $nextStatus = ApprovalStatus::Submitted;
+        if ($portfolio->source_type === PortfolioSourceType::SchoolLogbook) {
+            if ($request->boolean('submit_now')) {
+                $nextStatus = ApprovalStatus::Submitted;
+            } elseif ($portfolio->approval_status === ApprovalStatus::Approved) {
+                // Require teacher re-review if an approved school logbook item is modified before graduation lock.
+                $nextStatus = ApprovalStatus::Draft;
+            }
         }
 
         $portfolio->update([
